@@ -9,10 +9,11 @@
 <meta property="og:description" content="Så kommer du in på våra två privata Minecraft-servrar, steg för steg, med kommandon att kopiera.">
 <meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
 <meta property="og:url" content="https://pages.bernting.se/minecraft/">
-<meta name="theme-color" content="#79b8e8">
+<meta name="theme-color" content="#8fcdf4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23855a36' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2357a03c' d='M0 0h8v3H7v1H6V3H4v2H3V3H1v1H0z'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="sv" href="https://pages.bernting.se/minecraft/">
 <link rel="alternate" hreflang="en" href="https://pages.bernting.se/minecraft/en.html">
+<link rel="preload" href="vendor/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -30,19 +31,20 @@
       <path fill="#2b2d33" d="M21 28h4v3h-4zM30 28h4v3h-4zM41 28h4v3h-4zM49 28h4v3h-4zM60 28h4v3h-4z"/>
     </g>
   </svg>
+  <canvas id="world" aria-hidden="true"></canvas>
   <div class="wrap">
     <a id="lang" href="en.html" lang="en" hreflang="en">English</a>
-    <h1>Spela på våra Minecraft-servrar</h1>
-    <p>Två världar. Följ stegen så är du inne.</p>
+    <h1><span>Spela på våra</span> <span>Minecraft-servrar</span></h1>
+    <p id="hint" hidden>Dra för att snurra. <span class="train-hint">Klicka på ön så kör tåget fortare.</span></p>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section aria-labelledby="pick">
     <h2 id="pick">Vilken värld vill du till?</h2>
     <div class="picker" role="tablist" aria-label="Världar">
-      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Tåg, maskiner och robotar. Kräver moddar.</span></button>
-      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Vanlig survival med extra grottor och ruiner. Inga moddar.</span></button>
+      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Tåg och maskiner. Du behöver moddar.</span></button>
+      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Vanlig survival med fler grottor och ruiner.</span></button>
     </div>
 
     <div id="create" role="tabpanel" aria-labelledby="tab-create">
@@ -52,11 +54,11 @@
         <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false" tabindex="-1">Modrinth-appen</button>
       </div>
       <ol class="steps" id="plain" role="tabpanel" aria-labelledby="tab-plain">
-        <li><h3>Installera Fabric</h3><p>Stäng Minecraft först. Ladda ner installeraren för Windows, öppna den, välj Minecraft-version <b>26.3</b> och tryck på <b>Install</b> (Installera).</p><a class="btn alt" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Gå till fabricmc.net</a></li>
+        <li><h3>Installera Fabric</h3><p>Stäng Minecraft först. Ladda ner Fabric för Windows, öppna filen, välj Minecraft-version <b>26.3</b> och tryck på <b>Install</b> (Installera).</p><a class="btn alt" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Gå till fabricmc.net</a></li>
         <li><h3>Hämta alla moddar</h3><p>Du får en zip-fil med alla 9 moddar, direkt från Modrinth (39 MB).</p><button type="button" id="get-mods">Ladda ner moddarna</button>
           <details id="one-by-one"><summary>Hämta dem en och en i stället</summary><ul id="mod-links"></ul></details></li>
         <li><h3>Öppna din Minecraft-mapp</h3><p>Tryck <kbd>Windows</kbd> + <kbd>R</kbd>, klistra in det här och tryck <kbd>Enter</kbd>:</p><div class="copy" data-copy="%appdata%\.minecraft"></div></li>
-        <li><h3>Lägg moddarna i mods-mappen</h3><p>Öppna mappen som heter <b>mods</b>. Finns den inte? Skapa den. Öppna zip-filen, markera allt och dra in det i <b>mods</b>.</p><p class="tip"><b>Ligger det gamla moddar där?</b> Flytta dem till en annan mapp först, annars kan spelet krascha.</p></li>
+        <li><h3>Lägg moddarna i mods-mappen</h3><p>Öppna mappen som heter <b>mods</b>. Finns den inte? Skapa den. Öppna zip-filen, markera allt och dra in det i <b>mods</b>.</p><p class="note">Ligger det redan moddar där? Flytta ut dem först, annars kan spelet krascha.</p></li>
         <li><h3>Tryck på Play</h3><p>Öppna Minecraft Launcher, välj <b>fabric-loader-26.3</b> bredvid Play-knappen och tryck på Play.</p></li>
         <li><h3>Lägg till servern</h3><p>Välj <b>Multiplayer</b> (Flera spelare) och sedan <b>Add Server</b> (Lägg till server). Klistra in den här adressen:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
       </ol>
@@ -74,16 +76,16 @@
         <div><dt>Bygg med allt gratis (creative)</dt><dd class="copy" data-copy="/trigger creative"></dd></div>
         <div><dt>Gå tillbaka till survival</dt><dd class="copy" data-copy="/trigger survival"></dd></div>
       </dl>
-      <p class="tip"><b>Bästa tricket:</b> tryck <kbd>E</kbd>, peka på en Create-sak och håll in <kbd>W</kbd>. Då får du se en 3D-film om hur den funkar.</p>
+      <p class="note">Fattar du inte hur en sak funkar? Tryck <kbd>E</kbd>, peka på den och håll in <kbd>W</kbd>, så visas en film.</p>
 
       <h3 class="sub">Uppdrag</h3>
-      <p>Börja i creative. Bocka av dem när du är klar. <span id="score" aria-live="polite"></span></p>
+      <p>Kör dem i creative. <span id="score" aria-live="polite"></span></p>
       <ul class="missions">
-        <li><label><input type="checkbox" value="spin"><span><b>Få något att snurra.</b> Koppla ihop en Creative Motor med några Shafts och Cogwheels. Sätt en Mechanical Drill längst ut.</span></label></li>
-        <li><label><input type="checkbox" value="windmill"><span><b>Bygg en väderkvarn.</b> Använd Windmill Bearing, minst 8 Sails och Super Glue. Högerklicka på Windmill Bearing för att starta.</span></label></li>
-        <li><label><input type="checkbox" value="factory"><span><b>Bygg en fabrik.</b> Sätt en Mechanical Press ovanför en Depot och platta till en järntacka. Lägg sedan till ett rullband (Mechanical Belt).</span></label></li>
-        <li><label><input type="checkbox" value="train"><span><b>Kör ditt eget tåg.</b> Lägg Train Track, sätt dit en Track Station och bygg tåget i ”assembly mode”. Glöm inte Train Controls.</span></label></li>
-        <li><label><input type="checkbox" value="robot"><span><b>Programmera en robot.</b> Sätt ut en Advanced Mining Turtle, högerklicka på den och lägg i kol. Använd sedan kommandona här under.</span></label></li>
+        <li><label><input type="checkbox" value="spin"><span><b>Få något att snurra</b> Koppla ihop en Creative Motor med några Shafts och Cogwheels. Sätt en Mechanical Drill längst ut.</span></label></li>
+        <li><label><input type="checkbox" value="windmill"><span><b>Bygg en väderkvarn</b> Använd Windmill Bearing, minst 8 Sails och Super Glue. Högerklicka på Windmill Bearing för att starta.</span></label></li>
+        <li><label><input type="checkbox" value="factory"><span><b>Bygg en fabrik</b> Sätt en Mechanical Press ovanför en Depot och platta till en järntacka. Lägg sedan till ett rullband (Mechanical Belt).</span></label></li>
+        <li><label><input type="checkbox" value="train"><span><b>Kör ditt eget tåg</b> Lägg Train Track, sätt dit en Track Station och bygg tåget i ”assembly mode”. Glöm inte Train Controls.</span></label></li>
+        <li><label><input type="checkbox" value="robot"><span><b>Programmera en robot</b> Sätt ut en Advanced Mining Turtle, högerklicka på den och lägg i kol. Använd sedan kommandona här under.</span></label></li>
       </ul>
       <h3 class="sub">Robotkommandon</h3>
       <p>Skriv eller klistra in dem i roboten, inte i chatten.</p>
@@ -111,17 +113,19 @@
         <div><dt>Gå tillbaka till survival</dt><dd class="copy" data-copy="/gm survival"></dd></div>
         <div><dt>Dog du? Hitta dina saker</dt><dd class="copy" data-copy="/gdx list"></dd></div>
       </dl>
-      <p class="tip"><b>Skynda dig tillbaka:</b> din grav sparar sakerna i en timme. Sedan ramlar de ut på marken.</p>
+      <p class="note">Graven sparar sakerna i en timme. Sedan ramlar de ut på marken.</p>
     </div>
   </section>
 
   <section aria-labelledby="help">
     <h2 id="help">Det funkar inte!</h2>
+    <div class="help">
     <details><summary>”You are not whitelisted on this server”</summary><p>Du är inte tillagd än, eller så blev ditt namn felstavat. Skicka ditt exakta Minecraft-namn till admin.</p></details>
     <details><summary>”Outdated client”, ”Outdated server” eller ”Incompatible”</summary><p>Du startade fel version. Till Create behöver du <b>fabric-loader-26.3</b> i den vanliga launchern, eller <b>Foxtrot Create 26.3</b> i Modrinth-appen. Till Rellow behöver du vanliga Minecraft <b>26.4.1</b>.</p></details>
     <details><summary>”Unknown host” eller ”Can’t connect”</summary><p>Kopiera adressen igen så att det inte blir stavfel eller mellanslag. Går det ändå inte kan servern vara avstängd. Fråga admin.</p></details>
     <details><summary>Spelet laggar eller kraschar</summary><p>Stäng webbläsaren och andra spel. Sänk Render Distance till 8 under Video Settings i spelet.</p></details>
-    <details><summary>Något annat</summary><p>Ta en skärmbild på felet och skicka den till admin. Det hjälper massor!</p></details>
+    <details><summary>Något annat</summary><p>Ta en skärmbild på felet och skicka den till admin.</p></details>
+    </div>
   </section>
 </main>
 <footer class="wrap"><p>Gjord av <a href="https://pages.bernting.se/">William Bernting</a>. Inte en officiell Minecraft-produkt. Inte godkänd av eller kopplad till Mojang eller Microsoft.</p></footer>

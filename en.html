@@ -9,10 +9,11 @@
 <meta property="og:description" content="How to join our two private Minecraft servers, step by step, with commands you can copy.">
 <meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
 <meta property="og:url" content="https://pages.bernting.se/minecraft/en.html">
-<meta name="theme-color" content="#79b8e8">
+<meta name="theme-color" content="#8fcdf4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23855a36' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2357a03c' d='M0 0h8v3H7v1H6V3H4v2H3V3H1v1H0z'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="sv" href="https://pages.bernting.se/minecraft/">
 <link rel="alternate" hreflang="en" href="https://pages.bernting.se/minecraft/en.html">
+<link rel="preload" href="vendor/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -30,19 +31,20 @@
       <path fill="#2b2d33" d="M21 28h4v3h-4zM30 28h4v3h-4zM41 28h4v3h-4zM49 28h4v3h-4zM60 28h4v3h-4z"/>
     </g>
   </svg>
+  <canvas id="world" aria-hidden="true"></canvas>
   <div class="wrap">
     <a id="lang" href="./" lang="sv" hreflang="sv">Svenska</a>
-    <h1>Join our Minecraft servers</h1>
-    <p>Two worlds. Follow the steps and you’re in.</p>
+    <h1><span>Join our</span> <span>Minecraft servers</span></h1>
+    <p id="hint" hidden>Drag to spin. <span class="train-hint">Click the island to speed up the train.</span></p>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section aria-labelledby="pick">
     <h2 id="pick">Which world do you want?</h2>
     <div class="picker" role="tablist" aria-label="Worlds">
-      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Trains, machines and robots. Needs mods.</span></button>
-      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Normal survival with extra dungeons. No mods.</span></button>
+      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Trains and machines. You need mods.</span></button>
+      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Normal survival with more dungeons.</span></button>
     </div>
 
     <div id="create" role="tabpanel" aria-labelledby="tab-create">
@@ -52,11 +54,11 @@
         <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false" tabindex="-1">Modrinth App</button>
       </div>
       <ol class="steps" id="plain" role="tabpanel" aria-labelledby="tab-plain">
-        <li><h3>Install Fabric</h3><p>Close Minecraft first. Download the installer for Windows, open it, choose Minecraft version <b>26.3</b> and press <b>Install</b>.</p><a class="btn alt" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Go to fabricmc.net</a></li>
+        <li><h3>Install Fabric</h3><p>Close Minecraft first. Download Fabric for Windows, open the file, choose Minecraft version <b>26.3</b> and press <b>Install</b>.</p><a class="btn alt" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Go to fabricmc.net</a></li>
         <li><h3>Get all the mods</h3><p>You get one zip file with all 9 mods, straight from Modrinth (39 MB).</p><button type="button" id="get-mods">Download the mods</button>
           <details id="one-by-one"><summary>Get them one by one instead</summary><ul id="mod-links"></ul></details></li>
         <li><h3>Open your Minecraft folder</h3><p>Press <kbd>Windows</kbd> + <kbd>R</kbd>, paste this and press <kbd>Enter</kbd>:</p><div class="copy" data-copy="%appdata%\.minecraft"></div></li>
-        <li><h3>Put the mods in the mods folder</h3><p>Open the folder called <b>mods</b>. If there isn’t one, make it. Open the zip file, select everything and drag it into <b>mods</b>.</p><p class="tip"><b>Old mods in there?</b> Move them to another folder first, or the game may crash.</p></li>
+        <li><h3>Put the mods in the mods folder</h3><p>Open the folder called <b>mods</b>. If there isn’t one, make it. Open the zip file, select everything and drag it into <b>mods</b>.</p><p class="note">Are there mods in there already? Move them out first, or the game may crash.</p></li>
         <li><h3>Press Play</h3><p>Open the Minecraft Launcher, choose <b>fabric-loader-26.3</b> next to the Play button and press Play.</p></li>
         <li><h3>Add the server</h3><p>Choose <b>Multiplayer</b>, then <b>Add Server</b>, and paste this address:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
       </ol>
@@ -74,16 +76,16 @@
         <div><dt>Build with everything for free</dt><dd class="copy" data-copy="/trigger creative"></dd></div>
         <div><dt>Go back to survival</dt><dd class="copy" data-copy="/trigger survival"></dd></div>
       </dl>
-      <p class="tip"><b>Best trick:</b> press <kbd>E</kbd>, point at a Create item and hold <kbd>W</kbd>. You get a 3D movie that shows how it works.</p>
+      <p class="note">Don’t get how something works? Press <kbd>E</kbd>, point at it and hold <kbd>W</kbd> to watch a film about it.</p>
 
       <h3 class="sub">Missions</h3>
-      <p>Start in creative. Tick them off as you go. <span id="score" aria-live="polite"></span></p>
+      <p>Do them in creative. <span id="score" aria-live="polite"></span></p>
       <ul class="missions">
-        <li><label><input type="checkbox" value="spin"><span><b>Make it spin.</b> Connect a Creative Motor, some Shafts and Cogwheels. Put a Mechanical Drill at the end.</span></label></li>
-        <li><label><input type="checkbox" value="windmill"><span><b>Build a windmill.</b> Use a Windmill Bearing, at least 8 Sails and Super Glue. Right-click the bearing to start it.</span></label></li>
-        <li><label><input type="checkbox" value="factory"><span><b>Build a factory.</b> Put a Mechanical Press above a Depot and squash an iron ingot. Then add a belt.</span></label></li>
-        <li><label><input type="checkbox" value="train"><span><b>Drive your own train.</b> Lay Train Track, add a Track Station and build the train in assembly mode. Don’t forget Train Controls.</span></label></li>
-        <li><label><input type="checkbox" value="robot"><span><b>Program a robot.</b> Place an Advanced Mining Turtle, put coal in it and right-click it. Then use the commands below.</span></label></li>
+        <li><label><input type="checkbox" value="spin"><span><b>Make something spin</b> Connect a Creative Motor, some Shafts and Cogwheels. Put a Mechanical Drill at the end.</span></label></li>
+        <li><label><input type="checkbox" value="windmill"><span><b>Build a windmill</b> Use a Windmill Bearing, at least 8 Sails and Super Glue. Right-click the bearing to start it.</span></label></li>
+        <li><label><input type="checkbox" value="factory"><span><b>Build a factory</b> Put a Mechanical Press above a Depot and squash an iron ingot. Then add a belt.</span></label></li>
+        <li><label><input type="checkbox" value="train"><span><b>Drive your own train</b> Lay Train Track, add a Track Station and build the train in assembly mode. Don’t forget Train Controls.</span></label></li>
+        <li><label><input type="checkbox" value="robot"><span><b>Program a robot</b> Place an Advanced Mining Turtle, put coal in it and right-click it. Then use the commands below.</span></label></li>
       </ul>
       <h3 class="sub">Robot commands</h3>
       <p>Type or paste these inside the turtle, not in the chat.</p>
@@ -111,17 +113,19 @@
         <div><dt>Go back to survival</dt><dd class="copy" data-copy="/gm survival"></dd></div>
         <div><dt>Died? Find your stuff</dt><dd class="copy" data-copy="/gdx list"></dd></div>
       </dl>
-      <p class="tip"><b>Hurry back:</b> your grave keeps your things for one hour. After that they fall on the ground.</p>
+      <p class="note">Your grave keeps your things for an hour. Then they fall out on the ground.</p>
     </div>
   </section>
 
   <section aria-labelledby="help">
     <h2 id="help">It doesn’t work!</h2>
+    <div class="help">
     <details><summary>“You are not whitelisted on this server”</summary><p>The admin hasn’t added you yet, or your name was spelled wrong. Send the admin your exact Minecraft name.</p></details>
     <details><summary>“Outdated client”, “Outdated server” or “Incompatible”</summary><p>You started the wrong version. Create needs <b>fabric-loader-26.3</b> in the normal launcher, or <b>Foxtrot Create 26.3</b> in the Modrinth App. Rellow needs normal Minecraft <b>26.4.1</b>.</p></details>
     <details><summary>“Unknown host” or “Can’t connect”</summary><p>Copy the address again so there are no spelling mistakes or spaces. If it still doesn’t work, the server may be off. Ask the admin.</p></details>
     <details><summary>The game is slow or crashes</summary><p>Close your browser and other games. In the game’s Video Settings, lower the render distance to 8.</p></details>
-    <details><summary>Something else</summary><p>Take a screenshot of the error and send it to the admin. That helps a lot!</p></details>
+    <details><summary>Something else</summary><p>Take a screenshot of the error and send it to the admin.</p></details>
+    </div>
   </section>
 </main>
 <footer class="wrap"><p>Made by <a href="https://pages.bernting.se/">William Bernting</a>. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>

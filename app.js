@@ -6,13 +6,13 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const text = {
   sv: {
     copy: 'Kopiera', copied: 'Kopierat! Klistra in med Ctrl + V.', byHand: 'Tryck Ctrl + C för att kopiera.',
-    score: (n, all) => (n === all ? 'Alla klara. Nu är du ingenjör!' : `${n} av ${all} klara.`),
+    score: (n, all) => (n === all ? 'Alla klara!' : `${n} av ${all} klara.`),
     fetching: (n, all) => `Hämtar ${n} av ${all} …`, fetched: 'Klart! Filen ligger i Hämtade filer.',
     failed: 'Det gick inte. Försök igen, eller hämta moddarna en och en här under.',
   },
   en: {
     copy: 'Copy', copied: 'Copied! Now paste it with Ctrl + V.', byHand: 'Press Ctrl + C to copy.',
-    score: (n, all) => (n === all ? 'All done. You’re an engineer!' : `${n} of ${all} done.`),
+    score: (n, all) => (n === all ? 'All done!' : `${n} of ${all} done.`),
     fetching: (n, all) => `Getting ${n} of ${all} …`, fetched: 'Done! The file is in your Downloads.',
     failed: 'That didn’t work. Try again, or get the mods one by one below.',
   },
@@ -47,7 +47,12 @@ for (const box of $$('[data-copy]')) {
 
 // Tabs: which world, and with or without the Modrinth App.
 const panelOf = (tab) => tab.getAttribute('aria-controls');
+let islands;
 function select(tab) {
+  if (tab.closest('.picker')) {
+    document.documentElement.dataset.world = panelOf(tab);
+    islands?.show(panelOf(tab));
+  }
   for (const other of $$('[role=tab]', tab.parentElement)) {
     const on = other === tab;
     other.setAttribute('aria-selected', on);
@@ -68,9 +73,16 @@ for (const tab of $$('[role=tab]')) {
   });
 }
 const linked = $$('.picker [role=tab]').find((tab) => `#${panelOf(tab)}` === location.hash);
-if (linked) select(linked);
+select(linked ?? $('#tab-create'));
 // Keep the chosen world when switching language.
 $('#lang').addEventListener('click', (e) => { e.currentTarget.hash = location.hash; });
+
+// The 3D scene is extra. Without WebGL the drawn picture stays.
+import('./scene.js').then(({ start }) => {
+  islands = start($('#world'), document.documentElement.dataset.world);
+  $('header').classList.add('live');
+  $('#hint').hidden = false;
+}).catch((error) => console.warn('No 3D scene:', error));
 
 const mods = await fetch('mods.json').then((r) => r.json()).catch(() => []);
 $('#mod-links').append(...mods.map(({ file, url }) => {
