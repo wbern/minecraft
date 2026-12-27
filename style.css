@@ -10,6 +10,7 @@ h1, h2, h3, button, .btn, .steps li::before, .picker b { font-family: Jersey, Ve
 /* Sky */
 header { position: relative; height: clamp(27rem, 66vh, 38rem); overflow: hidden; background: #8fcdf4; transition: background 1s; }
 [data-world=rellow] header { background: #232a52; }
+[data-world=elli] header { background: #ffc7a6; }
 #world { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; cursor: grab; touch-action: pan-y; }
 #world:active { cursor: grabbing; }
 .live #world { opacity: 1; }
@@ -42,7 +43,7 @@ button:active, .btn:active { box-shadow: inset 3px 3px 0 #1b4d10, inset -3px -3p
 button:disabled { cursor: progress; background: #55565a; box-shadow: none; }
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 0; box-shadow: 0 0 0 7px #000; }
 
-.picker { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: .75rem; }
+.picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: .75rem; }
 .picker button { text-align: left; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
 .picker b { font-size: 2.5rem; line-height: .9; }
 .picker span { font: 1rem/1.4 Verdana, sans-serif; text-shadow: none; }
@@ -67,7 +68,8 @@ dt { margin-bottom: .25rem; }
 
 .missions { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: .5rem; }
 .missions label { display: flex; gap: 1rem; cursor: pointer; background: var(--slot); padding: .8rem 1rem; box-shadow: inset 3px 3px 0 #444, inset -3px -3px 0 var(--light); }
-.missions b { display: block; }
+.missions b, .ideas b { display: block; }
+.ideas { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: 1rem; }
 .missions input { width: 1.6rem; height: 1.6rem; flex: none; margin-top: .1rem; accent-color: var(--grass); }
 .missions label:has(:checked) { background: #9fce8c; }
 
@@ -84,7 +86,8 @@ footer a { color: #fff; }
   .steps li:not(#mod-links li) { padding-left: 0; }
   .steps > li > h3 { padding-left: 3.75rem; min-height: 2.75rem; display: flex; align-items: center; margin-bottom: .5rem; }
   .steps > li::before { top: 0; }
-  .picker button { padding: .7rem; }
+  .picker { grid-template-columns: 1fr; gap: .5rem; }
+  .picker button { padding: .7rem 1rem; gap: .15rem; }
   #hint { display: none; }
   header { height: 27rem; }
   h1 { font-size: clamp(2.5rem, 13vw, 3.5rem); white-space: nowrap; }

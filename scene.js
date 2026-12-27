@@ -1,4 +1,4 @@
-// The two floating islands at the top of the page. All textures are drawn here.
+// The three floating islands at the top of the page. All textures are drawn here.
 import * as T from './vendor/three.js';
 
 let seed = 7;
@@ -33,7 +33,7 @@ const turf = (hex) => (px) => { for (let x = 0; x < 16; x++) for (let y = 0; y <
 const dirt = mat('#8a5c3a');
 const grass = (hex) => { const top = mat(hex, 0.22); const side = mat('#8a5c3a', 0.18, turf(hex)); return [side, side, top, dirt, side, side]; };
 const M = {
-  dirt, grass: grass('#62ad3f'), moss: grass('#4a7f45'),
+  dirt, grass: grass('#62ad3f'), moss: grass('#4a7f45'), meadow: grass('#86c25a'),
   stone: mat('#85888c', 0.16), brick: mat('#8b8e92', 0.12, bricks), mossy: mat('#76876c', 0.2, bricks),
   oak: mat('#b58c55', 0.12, planks), spruce: mat('#7a5733', 0.12, planks), roof: mat('#4f3524', 0.12, planks),
   log: mat('#6d5032', 0.12, bark), dark: mat('#4b3420', 0.12, bark),
@@ -41,6 +41,7 @@ const M = {
   gravel: mat('#77736f', 0.35), iron: mat('#c9ccd1', 0.06), coal: mat('#33363d', 0.2),
   red: mat('#b5402f', 0.1), brass: mat('#dca83e', 0.12), cog: mat('#9a6b3c', 0.14), canvas: mat('#efe6d0', 0.07),
   gem: mat('#5fe0d5', 0.2), glass: mat('#bfe6fa', 0.08),
+  petal: mat('#f3a6c8', 0.22, leaves), blue: mat('#3d74c9', 0.1), white: mat('#f2efe8', 0.06), water: mat('#4b9fe0', 0.12),
   lamp: new T.MeshBasicMaterial({ color: '#ffc65c' }), fire: new T.MeshBasicMaterial({ color: '#ff8a2b' }),
 };
 const cube = new T.BoxGeometry(1, 1, 1);
@@ -82,27 +83,8 @@ function ground(b, top, rx, rz) {
   }
 }
 
-function createIsland() {
-  const root = new T.Group();
-  const b = new Blocks();
-  ground(b, 'grass', 10, 7);
-
-  // Windmill tower
-  b.fill('brick', -1, 1, -2, 1, 2, 0);
-  b.fill('oak', -1, 3, -2, 1, 5, 0);
-  b.fill('spruce', -1, 6, -2, 1, 6, 0);
-  b.set('spruce', 0, 7, -1);
-  // Oak tree
-  b.fill('log', 5, 1, -1, 5, 3, -1);
-  b.fill('leaf', 4, 4, -2, 6, 5, 0);
-  b.fill('leaf', 3, 4, -1, 7, 4, -1);
-  b.fill('leaf', 5, 4, -3, 5, 4, 1);
-  b.set('leaf', 5, 6, -1);
-  // Loading dock
-  b.fill('oak', -5, 1, -1, -4, 1, 0);
-  b.set('gem', -5, 2, -1);
-  b.addTo(root);
-
+// An oval track with a steam train on it
+function railway(root, cab, boiler) {
   // Track: an oval with even spacing
   const path = new T.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => {
     const a = (i / 24) * Math.PI * 2;
@@ -125,15 +107,15 @@ function createIsland() {
   const wheel = (g, z, r = 0.42) => { for (const x of [-0.42, 0.42]) { const w = new T.Group(); w.position.set(x, r + 0.2, z); box(w, M.coal, 0.14, r * 2, r * 0.9, 0, 0, 0); box(w, M.coal, 0.14, r * 0.9, r * 2, 0, 0, 0); box(w, M.brass, 0.18, 0.16, 0.16, 0, 0, 0); g.add(w); wheels.push(w); } };
   const engine = new T.Group();
   box(engine, M.coal, 1.05, 0.2, 2.6, 0, 0.72, 0);
-  box(engine, M.brass, 0.82, 0.82, 1.4, 0, 1.22, 0.55);
+  box(engine, M[boiler], 0.82, 0.82, 1.4, 0, 1.22, 0.55);
   box(engine, M.coal, 0.86, 0.86, 0.12, 0, 1.22, 0.4);
-  box(engine, M.red, 1.05, 1.15, 0.95, 0, 1.38, -0.72);
+  box(engine, M[cab], 1.05, 1.15, 0.95, 0, 1.38, -0.72);
   box(engine, M.glass, 1.08, 0.42, 0.45, 0, 1.6, -0.72);
   box(engine, M.coal, 1.25, 0.14, 1.2, 0, 2.02, -0.72);
   box(engine, M.coal, 0.3, 0.6, 0.3, 0, 1.85, 0.9);
   box(engine, M.coal, 0.44, 0.16, 0.44, 0, 2.2, 0.9);
   box(engine, M.lamp, 0.26, 0.26, 0.08, 0, 1.3, 1.29);
-  box(engine, M.red, 1.05, 0.26, 0.22, 0, 0.55, 1.36);
+  box(engine, M[cab], 1.05, 0.26, 0.22, 0, 0.55, 1.36);
   [-0.8, 0.1, 0.9].forEach((z) => wheel(engine, z));
   const wagon = (load) => {
     const g = new T.Group();
@@ -146,6 +128,68 @@ function createIsland() {
   };
   const cars = [[engine, 0], [wagon(['gem', 'gem', 'coal']), 2.55], [wagon(['brass', 'coal', 'brass']), 4.75]];
   cars.forEach(([g]) => root.add(g));
+
+  const smoke = Array.from({ length: 12 }, (_, i) => {
+    const m = new T.Mesh(cube, new T.MeshBasicMaterial({ color: '#ffffff', transparent: true }));
+    m.userData.age = i / 12;
+    root.add(m);
+    return m;
+  });
+  const length = path.getLength();
+  const chimney = new T.Vector3();
+  let go = 3;
+  let boost = 0;
+  return {
+    toot() { boost = 1; },
+    step(dt) {
+      boost = Math.max(0, boost - dt * 0.35);
+      const speed = 2.6 + boost * 7;
+      go += speed * dt;
+      for (const [g, back] of cars) {
+        const u = (((go - back) / length) % 1 + 1) % 1;
+        path.getPointAt(u, g.position);
+        const t = path.getTangentAt(u);
+        g.rotation.y = Math.atan2(t.x, t.z);
+        g.position.y += 0.02;
+      }
+      wheels.forEach((w) => { w.rotation.x += speed * dt * 2.2; });
+      root.worldToLocal(engine.localToWorld(chimney.set(0, 2.4, 0.9)));
+      for (const s of smoke) {
+        s.userData.age += dt * 0.55;
+        if (s.userData.age > 1 || !s.userData.from) { s.userData.age %= 1; s.userData.from = chimney.clone(); }
+        const a = s.userData.age;
+        s.position.copy(s.userData.from);
+        s.position.x += a * 0.5;
+        s.position.y += a * 2.8;
+        s.scale.setScalar(0.2 + a * (0.55 + boost * 0.6));
+        s.material.opacity = (1 - a) * 0.8;
+      }
+    },
+  };
+}
+
+function createIsland() {
+  const root = new T.Group();
+  const b = new Blocks();
+  ground(b, 'grass', 10, 7);
+
+  // Windmill tower
+  b.fill('brick', -1, 1, -2, 1, 2, 0);
+  b.fill('oak', -1, 3, -2, 1, 5, 0);
+  b.fill('spruce', -1, 6, -2, 1, 6, 0);
+  b.set('spruce', 0, 7, -1);
+  // Oak tree
+  b.fill('log', 5, 1, -1, 5, 3, -1);
+  b.fill('leaf', 4, 4, -2, 6, 5, 0);
+  b.fill('leaf', 3, 4, -1, 7, 4, -1);
+  b.fill('leaf', 5, 4, -3, 5, 4, 1);
+  b.set('leaf', 5, 6, -1);
+  // Loading dock
+  b.fill('oak', -5, 1, -1, -4, 1, 0);
+  b.set('gem', -5, 2, -1);
+  b.addTo(root);
+
+  const train = railway(root, 'red', 'brass');
 
   // Sails and the cogs that drive them
   const sails = new T.Group();
@@ -181,48 +225,17 @@ function createIsland() {
   bot.position.set(-3, 0.5, 2);
   root.add(bot);
 
-  const smoke = Array.from({ length: 12 }, (_, i) => {
-    const m = new T.Mesh(cube, new T.MeshBasicMaterial({ color: '#ffffff', transparent: true }));
-    m.userData.age = i / 12;
-    root.add(m);
-    return m;
-  });
-  const length = path.getLength();
-  const at = new T.Vector3();
-  let go = 3;
-  let boost = 0;
   let time = 0;
   root.userData = {
-    toot() { boost = 1; },
+    toot: train.toot,
     step(dt) {
       time += dt;
-      boost = Math.max(0, boost - dt * 0.35);
-      const speed = 2.6 + boost * 7;
-      go += speed * dt;
-      for (const [g, back] of cars) {
-        const u = (((go - back) / length) % 1 + 1) % 1;
-        path.getPointAt(u, g.position);
-        const t = path.getTangentAt(u);
-        g.rotation.y = Math.atan2(t.x, t.z);
-        g.position.y += 0.02;
-      }
-      wheels.forEach((w) => { w.rotation.x += speed * dt * 2.2; });
+      train.step(dt);
       sails.rotation.z -= dt * 0.7;
       big.rotation.z += dt * 0.7;
       small.rotation.z -= dt * 1.4;
       bot.rotation.y = Math.floor(time * 1.6) * (Math.PI / 2);
       bot.position.y = 0.5 + Math.abs(Math.sin(time * 5)) * 0.18;
-      engine.localToWorld(at.set(0, 2.4, 0.9));
-      root.worldToLocal(at);
-      for (const s of smoke) {
-        s.userData.age += dt * 0.55;
-        if (s.userData.age > 1 || !s.userData.at) { s.userData.age %= 1; s.userData.at = at.clone(); }
-        const a = s.userData.age;
-        s.position.copy(s.userData.at).add(at.clone().set(a * 0.5, a * 2.8, 0));
-        s.scale.setScalar(0.2 + a * (0.55 + boost * 0.6));
-        s.material.opacity = (1 - a) * 0.8;
-        engine.localToWorld(at.set(0, 2.4, 0.9)); root.worldToLocal(at);
-      }
     },
   };
   return root;
@@ -281,8 +294,61 @@ function rellowIsland() {
   return root;
 }
 
+function elliIsland() {
+  const root = new T.Group();
+  const b = new Blocks();
+  ground(b, 'meadow', 10, 7);
+  // Pond
+  for (let x = -5; x <= -2; x++) for (let z = 0; z <= 2; z++) if (!(x === -5 && z !== 1) && !(x === -2 && z === 0)) b.set('water', x, 0, z);
+  // Cherry trees
+  for (const [x, z, h] of [[-4, -2, 3], [6, -1, 2]]) {
+    b.fill('dark', x, 1, z, x, h, z);
+    b.fill('petal', x - 1, h + 1, z - 1, x + 1, h + 2, z + 1);
+    for (const [dx, dz] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) b.set('petal', x + dx, h + 1, z + dz);
+    b.set('petal', x, h + 3, z);
+  }
+  // Station
+  b.fill('oak', -1, 1, -3, 4, 1, -1);
+  b.fill('white', 0, 2, -3, 3, 3, -2);
+  b.fill('blue', -1, 4, -3, 4, 4, -1);
+  b.fill('blue', 0, 5, -3, 3, 5, -2);
+  b.addTo(root);
+  for (const x of [-1, 4]) box(root, M.spruce, 0.25, 2, 0.25, x, 2.5, -0.7);
+  box(root, M.spruce, 0.8, 1.5, 0.06, 1.5, 2.25, -1.48);
+  for (const x of [0.2, 2.8]) box(root, M.glass, 0.7, 0.7, 0.06, x, 2.7, -1.48);
+  box(root, M.white, 0.95, 0.95, 0.12, 1.5, 4.6, -0.44);
+  const hand = new T.Group();
+  hand.position.set(1.5, 4.6, -0.34);
+  box(hand, M.coal, 0.09, 0.4, 0.05, 0, 0.16, 0);
+  root.add(hand);
+  for (let i = 0; i < 34; i++) {
+    const a = rnd() * Math.PI * 2;
+    const d = 0.2 + rnd() * 0.4;
+    box(root, i % 3 ? M.petal : M.lamp, 0.22, 0.22, 0.22, Math.cos(a) * d * 10, 0.61, Math.sin(a) * d * 6 + 1);
+  }
+  const petals = Array.from({ length: 16 }, () => { const p = box(root, M.petal, 0.16, 0.05, 0.16, 0, 0, 0); p.userData = { x: rnd() * 14 - 7, z: rnd() * 8 - 4, t: rnd() * 7 }; return p; });
+  const train = railway(root, 'blue', 'white');
+  root.userData = {
+    toot: train.toot,
+    step(dt) {
+      train.step(dt);
+      hand.rotation.z -= dt * 0.5;
+      for (const p of petals) {
+        const u = p.userData;
+        u.t = (u.t + dt) % 7;
+        p.position.set(u.x + Math.sin(u.t * 1.7) * 0.7, 6.2 - u.t * 0.8, u.z);
+        p.rotation.set(u.t * 2, u.t, 0);
+      }
+    },
+  };
+  return root;
+}
+
 const DAY = { sky: new T.Color('#8fcdf4'), sun: new T.Color('#fff1d6'), power: 3, fill: 2 };
 const DUSK = { sky: new T.Color('#232a52'), sun: new T.Color('#ff9e7a'), power: 1.1, fill: 0.95 };
+const MORNING = { sky: new T.Color('#ffc7a6'), sun: new T.Color('#ffe2b8'), power: 2.7, fill: 1.9 };
+const ORDER = ['create', 'rellow', 'elli'];
+const LIGHT = [DAY, DUSK, MORNING];
 const GAP = 80;
 const WIDE = 1000;
 
@@ -293,9 +359,8 @@ export function start(canvas, world) {
   const scene = new T.Scene();
   scene.background = DAY.sky.clone();
   const camera = new T.PerspectiveCamera(30, 1, 1, 200);
-  const islands = { create: createIsland(), rellow: rellowIsland() };
-  islands.rellow.position.x = GAP;
-  scene.add(islands.create, islands.rellow);
+  const islands = [createIsland(), rellowIsland(), elliIsland()];
+  islands.forEach((island, i) => { island.position.x = i * GAP; scene.add(island); });
 
   const sky = new T.HemisphereLight('#dff1ff', '#7d6a55', DAY.fill);
   const sun = new T.DirectionalLight(DAY.sun, DAY.power);
@@ -312,7 +377,7 @@ export function start(canvas, world) {
   const stars = new T.Points(starGeometry, new T.PointsMaterial({ color: '#ffffff', size: 2.5, sizeAttenuation: false, transparent: true, opacity: 0 }));
   scene.add(stars);
 
-  let where = world === 'rellow' ? 1 : 0; // 0 = Create, 1 = Rellow
+  let where = Math.max(0, ORDER.indexOf(world)); // place along ORDER, in between while flying
   let target = where;
   let turn = 0.55;
   let spin = 0;
@@ -337,20 +402,22 @@ export function start(canvas, world) {
     if (Math.abs(target - where) < 0.001) where = target;
     if (!drag) { spin *= 0.94; turn += spin + (still.matches ? 0 : dt * 0.05); }
     const x = where * GAP;
-    const far = (width > WIDE ? 40 : Math.max(46, 45 / camera.aspect)) + Math.sin(where * Math.PI) * 14;
+    const far = (width > WIDE ? 40 : Math.max(46, 45 / camera.aspect)) + Math.abs(Math.sin(where * Math.PI)) * 14;
     camera.position.set(x + Math.sin(turn) * far * 0.9, far * 0.42, Math.cos(turn) * far * 0.9);
     camera.lookAt(x, 1.2, 0);
     sun.position.set(x - 12, 20, 12);
     sun.target.position.set(x, 0, 0);
-    scene.background.lerpColors(DAY.sky, DUSK.sky, where);
-    sun.color.lerpColors(DAY.sun, DUSK.sun, where);
-    sun.intensity = DAY.power + (DUSK.power - DAY.power) * where;
-    sky.intensity = DAY.fill + (DUSK.fill - DAY.fill) * where;
-    stars.material.opacity = where;
-    if (where < 1) islands.create.userData.step(dt);
-    if (where > 0) islands.rellow.userData.step(dt);
-    islands.create.visible = where < 0.96;
-    islands.rellow.visible = where > 0.04;
+    const i = Math.min(Math.floor(where), LIGHT.length - 2);
+    const [from, to, part] = [LIGHT[i], LIGHT[i + 1], where - i];
+    scene.background.lerpColors(from.sky, to.sky, part);
+    sun.color.lerpColors(from.sun, to.sun, part);
+    sun.intensity = from.power + (to.power - from.power) * part;
+    sky.intensity = from.fill + (to.fill - from.fill) * part;
+    stars.material.opacity = Math.max(0, 1 - Math.abs(where - 1));
+    islands.forEach((island, n) => {
+      island.visible = Math.abs(where - n) < 0.96;
+      if (island.visible) island.userData.step(dt);
+    });
     renderer.render(scene, camera);
   }
 
@@ -386,7 +453,8 @@ export function start(canvas, world) {
     if (drag && drag.moved < 6 && e.type === 'pointerup') {
       const r = canvas.getBoundingClientRect();
       ray.setFromCamera(new T.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
-      if (ray.intersectObject(islands.create, true).length) islands.create.userData.toot();
+      const island = islands[Math.round(where)];
+      if (ray.intersectObject(island, true).length) island.userData.toot();
     }
     drag = null;
   };
@@ -394,11 +462,10 @@ export function start(canvas, world) {
   canvas.addEventListener('pointercancel', drop);
 
   resize();
-  islands.create.userData.step(0.01);
-  islands.rellow.userData.step(0.01);
+  islands.forEach((island) => island.userData.step(0.01));
   draw(0);
   wake();
   return {
-    show(name) { target = name === 'rellow' ? 1 : 0; if (still.matches) where = target; wake(); },
+    show(name) { target = Math.max(0, ORDER.indexOf(name)); if (still.matches) where = target; wake(); },
   };
 }

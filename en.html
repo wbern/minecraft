@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Join our Minecraft servers</title>
-<meta name="description" content="How to join our two Minecraft servers, step by step, with commands you can copy.">
+<meta name="description" content="How to join our three Minecraft servers, step by step, with commands you can copy.">
 <meta property="og:title" content="Join our Minecraft servers">
-<meta property="og:description" content="How to join our two private Minecraft servers, step by step, with commands you can copy.">
+<meta property="og:description" content="How to join our three private Minecraft servers, step by step, with commands you can copy.">
 <meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
 <meta property="og:url" content="https://pages.bernting.se/minecraft/en.html">
 <meta name="theme-color" content="#8fcdf4">
@@ -45,10 +45,11 @@
     <div class="picker" role="tablist" aria-label="Worlds">
       <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Trains and machines. You need mods.</span></button>
       <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Normal survival with more dungeons.</span></button>
+      <button type="button" role="tab" id="tab-elli" aria-controls="elli" aria-selected="false" tabindex="-1"><b>Elli</b><span>Trains on iPad and phones. No mods.</span></button>
     </div>
 
     <div id="create" role="tabpanel" aria-labelledby="tab-create">
-      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. It doesn’t work on a phone, tablet, Xbox, PlayStation or Switch.</p>
+      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. On an iPad or phone? Pick Elli.</p>
       <div class="methods" role="tablist" aria-label="How to install">
         <button type="button" role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">Normal launcher</button>
         <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false" tabindex="-1">Modrinth App</button>
@@ -99,7 +100,7 @@
     </div>
 
     <div id="rellow" role="tabpanel" aria-labelledby="tab-rellow" hidden>
-      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. It doesn’t work on a phone, tablet, Xbox, PlayStation or Switch.</p>
+      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. On an iPad or phone? Pick Elli.</p>
       <ol class="steps">
         <li><h3>Pick the right version</h3><p>In the Minecraft Launcher, choose version <b>26.4.1</b>. Can’t see it? Go to <b>Installations</b>, then <b>New installation</b>, and pick it there.</p></li>
         <li><h3>Press Play</h3></li>
@@ -115,13 +116,30 @@
       </dl>
       <p class="note">Your grave keeps your things for an hour. Then they fall out on the ground.</p>
     </div>
+
+    <div id="elli" role="tabpanel" aria-labelledby="tab-elli" hidden>
+      <p class="need">This world is for <strong>iPad, iPhone, Android and Windows</strong>. You need the normal Minecraft from the App Store, Google Play or Microsoft Store (the one called Bedrock). Minecraft: Java Edition can’t join this one.</p>
+      <ol class="steps">
+        <li><h3>Sign in</h3><p>Open Minecraft and sign in with your Microsoft account. If it’s a child account, a grown-up has to allow multiplayer first at <a href="https://account.xbox.com/settings" target="_blank" rel="noopener">account.xbox.com/settings</a>.</p></li>
+        <li><h3>Add the server</h3><p>Tap <b>Play</b>, then <b>Servers</b>. Scroll to the bottom and tap <b>Add Server</b>. Type <b>Elli</b> as the name and paste the address:</p><div class="copy big" data-copy="elli.bedrock.mc.enmansbyra.se"></div><p class="note">The port should be <b>19132</b>. It’s usually filled in already.</p></li>
+        <li><h3>Join and get the packs</h3><p>Tap Elli in the list. When the game asks to download packs, say yes. They’re about 20 MB and contain the trains.</p></li>
+      </ol>
+      <h3 class="sub">Commands</h3>
+      <p>Tap the chat bubble in the game and type:</p>
+      <dl class="cmds">
+        <div><dt>Build with everything for free</dt><dd class="copy" data-copy="/creative"></dd></div>
+        <div><dt>Go back to survival</dt><dd class="copy" data-copy="/survival"></dd></div>
+      </dl>
+      <h3 class="sub">Things to build</h3>
+      <ul class="ideas"><li><b>Drive trains</b>Lay some track, put down a locomotive and drive. There are 19 of them, from old steam engines to modern trains. You get a guidebook in the game.</li><li><b>Build machines</b>Make cogwheels turn with a water wheel or a steam engine, and connect a mechanical arm.</li></ul>
+    </div>
   </section>
 
   <section aria-labelledby="help">
     <h2 id="help">It doesn’t work!</h2>
     <div class="help">
-    <details><summary>“You are not whitelisted on this server”</summary><p>The admin hasn’t added you yet, or your name was spelled wrong. Send the admin your exact Minecraft name.</p></details>
-    <details><summary>“Outdated client”, “Outdated server” or “Incompatible”</summary><p>You started the wrong version. Create needs <b>fabric-loader-26.3</b> in the normal launcher, or <b>Foxtrot Create 26.3</b> in the Modrinth App. Rellow needs normal Minecraft <b>26.4.1</b>.</p></details>
+    <details><summary>“You are not whitelisted on this server”</summary><p>The admin hasn’t added you yet, or your name was spelled wrong. Send the admin your exact Minecraft name. On an iPad, that’s your Xbox gamertag.</p></details>
+    <details><summary>“Outdated client”, “Outdated server” or “Incompatible”</summary><p>You started the wrong version. Create needs <b>fabric-loader-26.3</b> in the normal launcher, or <b>Foxtrot Create 26.3</b> in the Modrinth App. Rellow needs normal Minecraft <b>26.4.1</b>. Elli needs the latest version from the app store.</p></details>
     <details><summary>“Unknown host” or “Can’t connect”</summary><p>Copy the address again so there are no spelling mistakes or spaces. If it still doesn’t work, the server may be off. Ask the admin.</p></details>
     <details><summary>The game is slow or crashes</summary><p>Close your browser and other games. In the game’s Video Settings, lower the render distance to 8.</p></details>
     <details><summary>Something else</summary><p>Take a screenshot of the error and send it to the admin.</p></details>

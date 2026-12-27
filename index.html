@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spela på våra Minecraft-servrar</title>
-<meta name="description" content="Så kommer du in på våra två Minecraft-servrar, steg för steg, med kommandon att kopiera.">
+<meta name="description" content="Så kommer du in på våra tre Minecraft-servrar, steg för steg, med kommandon att kopiera.">
 <meta property="og:title" content="Spela på våra Minecraft-servrar">
-<meta property="og:description" content="Så kommer du in på våra två privata Minecraft-servrar, steg för steg, med kommandon att kopiera.">
+<meta property="og:description" content="Så kommer du in på våra tre privata Minecraft-servrar, steg för steg, med kommandon att kopiera.">
 <meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
 <meta property="og:url" content="https://pages.bernting.se/minecraft/">
 <meta name="theme-color" content="#8fcdf4">
@@ -45,10 +45,11 @@
     <div class="picker" role="tablist" aria-label="Världar">
       <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Tåg och maskiner. Du behöver moddar.</span></button>
       <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Vanlig survival med fler grottor och ruiner.</span></button>
+      <button type="button" role="tab" id="tab-elli" aria-controls="elli" aria-selected="false" tabindex="-1"><b>Elli</b><span>Tåg på iPad och mobil. Inga moddar.</span></button>
     </div>
 
     <div id="create" role="tabpanel" aria-labelledby="tab-create">
-      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Det går inte på mobil, surfplatta, Xbox, PlayStation eller Switch.</p>
+      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Har du iPad eller mobil? Välj Elli.</p>
       <div class="methods" role="tablist" aria-label="Hur du installerar">
         <button type="button" role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">Vanliga launchern</button>
         <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false" tabindex="-1">Modrinth-appen</button>
@@ -99,7 +100,7 @@
     </div>
 
     <div id="rellow" role="tabpanel" aria-labelledby="tab-rellow" hidden>
-      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Det går inte på mobil, surfplatta, Xbox, PlayStation eller Switch.</p>
+      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Har du iPad eller mobil? Välj Elli.</p>
       <ol class="steps">
         <li><h3>Välj rätt version</h3><p>Välj version <b>26.4.1</b> i Minecraft Launcher. Ser du den inte? Gå till <b>Installations</b> (Installationer), sedan <b>New installation</b> (Ny installation), och välj den där.</p></li>
         <li><h3>Tryck på Play</h3></li>
@@ -115,13 +116,30 @@
       </dl>
       <p class="note">Graven sparar sakerna i en timme. Sedan ramlar de ut på marken.</p>
     </div>
+
+    <div id="elli" role="tabpanel" aria-labelledby="tab-elli" hidden>
+      <p class="need">Den här världen är för <strong>iPad, iPhone, Android och Windows</strong>. Du behöver vanliga Minecraft från App Store, Google Play eller Microsoft Store (det som kallas Bedrock). Minecraft: Java Edition kommer inte in här.</p>
+      <ol class="steps">
+        <li><h3>Logga in</h3><p>Öppna Minecraft och logga in med ditt Microsoft-konto. Är det ett barnkonto måste en vuxen först tillåta spel med flera spelare på <a href="https://account.xbox.com/settings" target="_blank" rel="noopener">account.xbox.com/settings</a>.</p></li>
+        <li><h3>Lägg till servern</h3><p>Tryck på <b>Play</b> (Spela) och sedan <b>Servers</b> (Servrar). Bläddra längst ner och tryck på <b>Add Server</b> (Lägg till server). Skriv <b>Elli</b> som namn och klistra in adressen:</p><div class="copy big" data-copy="elli.bedrock.mc.enmansbyra.se"></div><p class="note">Porten ska vara <b>19132</b>. Den brukar redan stå där.</p></li>
+        <li><h3>Gå in och hämta paketen</h3><p>Tryck på Elli i listan. När spelet frågar om du vill ladda ner paket säger du ja. De är på ungefär 20 MB och innehåller tågen.</p></li>
+      </ol>
+      <h3 class="sub">Kommandon</h3>
+      <p>Tryck på pratbubblan i spelet och skriv:</p>
+      <dl class="cmds">
+        <div><dt>Bygg med allt gratis (creative)</dt><dd class="copy" data-copy="/creative"></dd></div>
+        <div><dt>Gå tillbaka till survival</dt><dd class="copy" data-copy="/survival"></dd></div>
+      </dl>
+      <h3 class="sub">Det här kan du bygga</h3>
+      <ul class="ideas"><li><b>Kör tåg</b>Lägg räls, ställ ut ett lok och kör. Det finns 19 lok, från gamla ånglok till moderna tåg. Du får en guidebok på engelska i spelet.</li><li><b>Bygg maskiner</b>Få kugghjul att snurra med ett vattenhjul eller en ångmaskin, och koppla på en mekanisk arm.</li></ul>
+    </div>
   </section>
 
   <section aria-labelledby="help">
     <h2 id="help">Det funkar inte!</h2>
     <div class="help">
-    <details><summary>”You are not whitelisted on this server”</summary><p>Du är inte tillagd än, eller så blev ditt namn felstavat. Skicka ditt exakta Minecraft-namn till admin.</p></details>
-    <details><summary>”Outdated client”, ”Outdated server” eller ”Incompatible”</summary><p>Du startade fel version. Till Create behöver du <b>fabric-loader-26.3</b> i den vanliga launchern, eller <b>Foxtrot Create 26.3</b> i Modrinth-appen. Till Rellow behöver du vanliga Minecraft <b>26.4.1</b>.</p></details>
+    <details><summary>”You are not whitelisted on this server”</summary><p>Du är inte tillagd än, eller så blev ditt namn felstavat. Skicka ditt exakta Minecraft-namn till admin. På iPad är det ditt Xbox-namn (gamertag).</p></details>
+    <details><summary>”Outdated client”, ”Outdated server” eller ”Incompatible”</summary><p>Du startade fel version. Till Create behöver du <b>fabric-loader-26.3</b> i den vanliga launchern, eller <b>Foxtrot Create 26.3</b> i Modrinth-appen. Till Rellow behöver du vanliga Minecraft <b>26.4.1</b>. Till Elli behöver du den senaste versionen från appbutiken.</p></details>
     <details><summary>”Unknown host” eller ”Can’t connect”</summary><p>Kopiera adressen igen så att det inte blir stavfel eller mellanslag. Går det ändå inte kan servern vara avstängd. Fråga admin.</p></details>
     <details><summary>Spelet laggar eller kraschar</summary><p>Stäng webbläsaren och andra spel. Sänk Render Distance till 8 under Video Settings i spelet.</p></details>
     <details><summary>Något annat</summary><p>Ta en skärmbild på felet och skicka den till admin.</p></details>

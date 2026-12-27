@@ -1,6 +1,6 @@
 # Join our Minecraft servers
 
-A small page that helps players join our two private Minecraft servers:
+A small page that helps players join our three private Minecraft servers:
 **https://pages.bernting.se/minecraft/**
 
 `index.html` is Swedish (the default) and `en.html` is English. Change both.
