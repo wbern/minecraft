@@ -1,4 +1,4 @@
-:root { --sky: #a9d8f5; --paper: #fbf7ec; --ink: #23262e; --dim: #565b67; --line: #23262e; --grass: #2f7a1f; --gold: #ffd257; --red: #a5281b; --code: #23262e; }
+:root { --sky: #a9d8f5; --paper: #fbf7ec; --ink: #23262e; --dim: #565b67; --line: #23262e; --grass: #2f7a1f; --code: #23262e; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 body { background: var(--paper); color: var(--ink); font: 1.125rem/1.55 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
@@ -16,11 +16,6 @@ h2 { font-size: 1.75rem; line-height: 1.2; margin-bottom: .75rem; }
 h3 { font-size: 1.1875rem; line-height: 1.3; }
 .sub { font-size: 1.375rem; margin: 2.5rem 0 .5rem; }
 a { color: var(--grass); }
-.gate { background: var(--gold); border: 4px solid var(--line); padding: 1.25rem; }
-.ask { display: grid; grid-template-columns: 1fr auto; gap: .375rem .75rem; margin-top: 1rem; }
-.ask label { grid-column: 1 / -1; font-weight: 700; }
-input[type=text], #name { font: inherit; min-width: 0; padding: .625rem .75rem; border: 3px solid var(--line); background: #fff; color: var(--ink); border-radius: 0; }
-.hint { font-size: 1rem; margin-top: .75rem; }
 button, .btn { font: inherit; font-weight: 700; cursor: pointer; color: #fff; background: var(--grass); border: 3px solid var(--line); padding: .625rem 1rem; box-shadow: 0 4px 0 var(--line); text-decoration: none; display: inline-block; border-radius: 0; }
 button:active, .btn:active { transform: translateY(4px); box-shadow: none; }
 :focus-visible { outline: 4px solid #1b62c9; outline-offset: 3px; }
@@ -56,4 +51,15 @@ details p { padding-bottom: 1rem; }
 footer { margin-block: 4rem 2rem; color: var(--dim); font-size: 1rem; }
 #toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); background: var(--ink); color: #fff; font-weight: 700; padding: .75rem 1.25rem; width: max-content; max-width: calc(100% - 2rem); }
 #toast:empty { display: none; }
-@media (max-width: 30rem) { .ask { grid-template-columns: 1fr; } .steps li { padding-left: 3.25rem; } .picker button { padding: .75rem; font-size: 1rem; } }
+@media (max-width: 30rem) { .steps li { padding-left: 3.25rem; } .picker button { padding: .75rem; font-size: 1rem; } }
+header a { float: right; color: var(--ink); font-weight: 700; padding: .25rem 0 .25rem 1rem; }
+.methods { display: flex; margin-top: 1.5rem; }
+.methods button { background: #fff; color: var(--ink); box-shadow: none; flex: 1; }
+.methods button + button { border-left: 0; }
+.methods button:active { transform: none; }
+.methods [aria-selected=true] { background: var(--ink); color: #fff; }
+.steps button { margin-top: .75rem; }
+.steps .copy button { margin-top: 0; }
+button:disabled { cursor: progress; background: var(--dim); }
+.steps details, .steps details:first-of-type { border: 0; }
+#mod-links { padding-left: 1.25rem; font-size: 1rem; overflow-wrap: anywhere; }

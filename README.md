@@ -3,10 +3,14 @@
 A small page that helps players join our two private Minecraft servers:
 **https://pages.bernting.se/minecraft/**
 
-Players have to be allowed in by the admin first.
+`index.html` is Swedish (the default) and `en.html` is English. Change both.
+The servers use a whitelist, so the admin has to add each player.
 
 Plain HTML, CSS and JavaScript, no build step. To look at it locally, run
 `python3 -m http.server` here. Pushing to `main` publishes it.
 
-When the Create server changes version, replace the `.mrpack` file and update
-its name and version number in `index.html`.
+The download button fetches the mods in `mods.json` straight from Modrinth,
+checks them and zips them in the browser. No mods are stored here.
+
+When the Create server changes version, replace the `.mrpack` file, update
+`mods.json`, and change the version number in both HTML files.

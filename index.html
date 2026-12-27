@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join our Minecraft servers</title>
-<meta name="description" content="How to join our two Minecraft servers, step by step, with commands you can copy.">
-<meta property="og:title" content="Join our Minecraft servers">
-<meta property="og:description" content="How to join our two private Minecraft servers, step by step, with commands you can copy.">
+<title>Spela på våra Minecraft-servrar</title>
+<meta name="description" content="Så kommer du in på våra två Minecraft-servrar, steg för steg, med kommandon att kopiera.">
+<meta property="og:title" content="Spela på våra Minecraft-servrar">
+<meta property="og:description" content="Så kommer du in på våra två privata Minecraft-servrar, steg för steg, med kommandon att kopiera.">
 <meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
 <meta property="og:url" content="https://pages.bernting.se/minecraft/">
 <meta name="theme-color" content="#79b8e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23855a36' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2357a03c' d='M0 0h8v3H7v1H6V3H4v2H3V3H1v1H0z'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="sv" href="https://pages.bernting.se/minecraft/">
+<link rel="alternate" hreflang="en" href="https://pages.bernting.se/minecraft/en.html">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -29,99 +31,100 @@
     </g>
   </svg>
   <div class="wrap">
-    <h1>Join our Minecraft servers</h1>
-    <p>Two worlds. Follow the steps and you’re in.</p>
+    <a id="lang" href="en.html" lang="en" hreflang="en">English</a>
+    <h1>Spela på våra Minecraft-servrar</h1>
+    <p>Två världar. Följ stegen så är du inne.</p>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="gate" aria-labelledby="ask">
-    <h2 id="ask">Stop! Ask the admin first</h2>
-    <p>The servers are private. The admin has to add your name <strong>before</strong> you can get in. Write your Minecraft name, copy the message and send it to the admin.</p>
-    <div class="ask">
-      <label for="name">Your Minecraft name</label>
-      <input id="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="Exactly as in the game">
-      <button type="button" id="copy-ask">Copy message</button>
-    </div>
-    <p class="hint">What you type stays on your computer. This page doesn’t send it anywhere.</p>
-  </section>
-
   <section aria-labelledby="pick">
-    <h2 id="pick">Which world do you want?</h2>
-    <div class="picker" role="tablist" aria-label="Worlds">
-      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Trains, machines and robots. Needs a mod pack.</span></button>
-      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Normal survival with extra dungeons. No mods.</span></button>
+    <h2 id="pick">Vilken värld vill du till?</h2>
+    <div class="picker" role="tablist" aria-label="Världar">
+      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Tåg, maskiner och robotar. Kräver moddar.</span></button>
+      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Vanlig survival med extra grottor och ruiner. Inga moddar.</span></button>
     </div>
 
     <div id="create" role="tabpanel" aria-labelledby="tab-create">
-      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. It doesn’t work on a phone, tablet, Xbox, PlayStation or Switch.</p>
-      <ol class="steps">
-        <li><h3>Get the mod pack</h3><p>Download it, but don’t unzip it.</p><a class="btn" href="Foxtrot-Create-26.3.mrpack" download>Download mod pack</a></li>
-        <li><h3>Install the Modrinth App</h3><p>It’s a free launcher that installs the mods for you. Ask a grown-up if your computer needs a password.</p><a class="btn alt" href="https://modrinth.com/app" target="_blank" rel="noopener">Go to modrinth.com/app</a></li>
-        <li><h3>Sign in</h3><p>Open the app and sign in with the Microsoft account you use for Minecraft.</p></li>
-        <li><h3>Open the mod pack</h3><p>Double-click the file you downloaded. Didn’t work? Press <kbd>+</kbd> in the app and choose to import from a file.</p></li>
-        <li><h3>Give it more memory</h3><p>Open <b>Foxtrot Create 26.3</b>, go to its settings and set memory to about <b>4096 MB</b>.</p></li>
-        <li><h3>Press Play</h3><p>The first time can take a few minutes. That’s normal.</p></li>
-        <li><h3>Add the server</h3><p>Choose <b>Multiplayer</b>, then <b>Add Server</b>, and paste this address:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
+      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Det går inte på mobil, surfplatta, Xbox, PlayStation eller Switch.</p>
+      <div class="methods" role="tablist" aria-label="Hur du installerar">
+        <button type="button" role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">Vanliga launchern</button>
+        <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false" tabindex="-1">Modrinth-appen</button>
+      </div>
+      <ol class="steps" id="plain" role="tabpanel" aria-labelledby="tab-plain">
+        <li><h3>Installera Fabric</h3><p>Stäng Minecraft först. Ladda ner installeraren för Windows, öppna den, välj Minecraft-version <b>26.3</b> och tryck på <b>Install</b> (Installera).</p><a class="btn alt" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Gå till fabricmc.net</a></li>
+        <li><h3>Hämta alla moddar</h3><p>Du får en zip-fil med alla 9 moddar, direkt från Modrinth (39 MB).</p><button type="button" id="get-mods">Ladda ner moddarna</button>
+          <details id="one-by-one"><summary>Hämta dem en och en i stället</summary><ul id="mod-links"></ul></details></li>
+        <li><h3>Öppna din Minecraft-mapp</h3><p>Tryck <kbd>Windows</kbd> + <kbd>R</kbd>, klistra in det här och tryck <kbd>Enter</kbd>:</p><div class="copy" data-copy="%appdata%\.minecraft"></div></li>
+        <li><h3>Lägg moddarna i mods-mappen</h3><p>Öppna mappen som heter <b>mods</b>. Finns den inte? Skapa den. Öppna zip-filen, markera allt och dra in det i <b>mods</b>.</p><p class="tip"><b>Ligger det gamla moddar där?</b> Flytta dem till en annan mapp först, annars kan spelet krascha.</p></li>
+        <li><h3>Tryck på Play</h3><p>Öppna Minecraft Launcher, välj <b>fabric-loader-26.3</b> bredvid Play-knappen och tryck på Play.</p></li>
+        <li><h3>Lägg till servern</h3><p>Välj <b>Multiplayer</b> (Flera spelare) och sedan <b>Add Server</b> (Lägg till server). Klistra in den här adressen:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
+      </ol>
+      <ol class="steps" id="app" role="tabpanel" aria-labelledby="tab-app" hidden>
+        <li><h3>Installera Modrinth-appen</h3><p>Den installerar moddarna åt dig. Fråga en vuxen om datorn vill ha ett lösenord.</p><a class="btn alt" href="https://modrinth.com/app" target="_blank" rel="noopener">Gå till modrinth.com/app</a></li>
+        <li><h3>Logga in</h3><p>Öppna appen och logga in med det Microsoft-konto du har till Minecraft.</p></li>
+        <li><h3>Hämta modpaketet</h3><p>Ladda ner filen och dubbelklicka på den. Gick det inte? Tryck på <kbd>+</kbd> i appen och välj att importera från en fil. Packa inte upp filen.</p><a class="btn" href="Foxtrot-Create-26.3.mrpack" download>Ladda ner modpaketet</a></li>
+        <li><h3>Tryck på Play</h3><p>Öppna <b>Foxtrot Create 26.3</b> och tryck på Play. Första gången kan det ta några minuter.</p></li>
+        <li><h3>Lägg till servern</h3><p>Välj <b>Multiplayer</b> (Flera spelare) och sedan <b>Add Server</b> (Lägg till server). Klistra in den här adressen:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
       </ol>
 
-      <h3 class="sub">Commands</h3>
-      <p>Press <kbd>T</kbd> in the game, paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> and press <kbd>Enter</kbd>.</p>
+      <h3 class="sub">Kommandon</h3>
+      <p>Tryck <kbd>T</kbd> i spelet, klistra in med <kbd>Ctrl</kbd> + <kbd>V</kbd> och tryck <kbd>Enter</kbd>.</p>
       <dl class="cmds">
-        <div><dt>Build with everything for free</dt><dd class="copy" data-copy="/trigger creative"></dd></div>
-        <div><dt>Go back to survival</dt><dd class="copy" data-copy="/trigger survival"></dd></div>
+        <div><dt>Bygg med allt gratis (creative)</dt><dd class="copy" data-copy="/trigger creative"></dd></div>
+        <div><dt>Gå tillbaka till survival</dt><dd class="copy" data-copy="/trigger survival"></dd></div>
       </dl>
-      <p class="tip"><b>Best trick:</b> press <kbd>E</kbd>, point at a Create item and hold <kbd>W</kbd>. You get a 3D movie that shows how it works.</p>
+      <p class="tip"><b>Bästa tricket:</b> tryck <kbd>E</kbd>, peka på en Create-sak och håll in <kbd>W</kbd>. Då får du se en 3D-film om hur den funkar.</p>
 
-      <h3 class="sub">Missions</h3>
-      <p>Start in creative. Tick them off as you go. <span id="score" aria-live="polite"></span></p>
+      <h3 class="sub">Uppdrag</h3>
+      <p>Börja i creative. Bocka av dem när du är klar. <span id="score" aria-live="polite"></span></p>
       <ul class="missions">
-        <li><label><input type="checkbox" value="spin"><span><b>Make it spin.</b> Connect a Creative Motor, some Shafts and Cogwheels. Put a Mechanical Drill at the end.</span></label></li>
-        <li><label><input type="checkbox" value="windmill"><span><b>Build a windmill.</b> Use a Windmill Bearing, at least 8 Sails and Super Glue. Right-click the bearing to start it.</span></label></li>
-        <li><label><input type="checkbox" value="factory"><span><b>Build a factory.</b> Put a Mechanical Press above a Depot and squash an iron ingot. Then add a belt.</span></label></li>
-        <li><label><input type="checkbox" value="train"><span><b>Drive your own train.</b> Lay Train Track, add a Track Station and build the train in assembly mode. Don’t forget Train Controls.</span></label></li>
-        <li><label><input type="checkbox" value="robot"><span><b>Program a robot.</b> Place an Advanced Mining Turtle, put coal in it and right-click it. Then use the commands below.</span></label></li>
+        <li><label><input type="checkbox" value="spin"><span><b>Få något att snurra.</b> Koppla ihop en Creative Motor med några Shafts och Cogwheels. Sätt en Mechanical Drill längst ut.</span></label></li>
+        <li><label><input type="checkbox" value="windmill"><span><b>Bygg en väderkvarn.</b> Använd Windmill Bearing, minst 8 Sails och Super Glue. Högerklicka på Windmill Bearing för att starta.</span></label></li>
+        <li><label><input type="checkbox" value="factory"><span><b>Bygg en fabrik.</b> Sätt en Mechanical Press ovanför en Depot och platta till en järntacka. Lägg sedan till ett rullband (Mechanical Belt).</span></label></li>
+        <li><label><input type="checkbox" value="train"><span><b>Kör ditt eget tåg.</b> Lägg Train Track, sätt dit en Track Station och bygg tåget i ”assembly mode”. Glöm inte Train Controls.</span></label></li>
+        <li><label><input type="checkbox" value="robot"><span><b>Programmera en robot.</b> Sätt ut en Advanced Mining Turtle, högerklicka på den och lägg i kol. Använd sedan kommandona här under.</span></label></li>
       </ul>
-      <h3 class="sub">Robot commands</h3>
-      <p>Type or paste these inside the turtle, not in the chat.</p>
+      <h3 class="sub">Robotkommandon</h3>
+      <p>Skriv eller klistra in dem i roboten, inte i chatten.</p>
       <dl class="cmds">
-        <div><dt>Make it dance</dt><dd class="copy" data-copy="dance"></dd></div>
-        <div><dt>Eat the coal to get energy</dt><dd class="copy" data-copy="refuel all"></dd></div>
-        <div><dt>Start writing code</dt><dd class="copy" data-copy="lua"></dd></div>
-        <div><dt>Then: dig a tunnel, 10 blocks long</dt><dd class="copy" data-copy="for i = 1, 10 do turtle.dig() turtle.forward() end"></dd></div>
-        <div><dt>Stop writing code</dt><dd class="copy" data-copy="exit()"></dd></div>
+        <div><dt>Få den att dansa</dt><dd class="copy" data-copy="dance"></dd></div>
+        <div><dt>Ät kolet för att få energi</dt><dd class="copy" data-copy="refuel all"></dd></div>
+        <div><dt>Börja skriva kod</dt><dd class="copy" data-copy="lua"></dd></div>
+        <div><dt>Sedan: gräv en tunnel som är 10 block lång</dt><dd class="copy" data-copy="for i = 1, 10 do turtle.dig() turtle.forward() end"></dd></div>
+        <div><dt>Sluta skriva kod</dt><dd class="copy" data-copy="exit()"></dd></div>
       </dl>
     </div>
 
     <div id="rellow" role="tabpanel" aria-labelledby="tab-rellow" hidden>
-      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. It doesn’t work on a phone, tablet, Xbox, PlayStation or Switch.</p>
+      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Det går inte på mobil, surfplatta, Xbox, PlayStation eller Switch.</p>
       <ol class="steps">
-        <li><h3>Pick the right version</h3><p>In the Minecraft Launcher, choose version <b>26.4.1</b>. Can’t see it? Go to <b>Installations</b>, then <b>New installation</b>, and pick it there.</p></li>
-        <li><h3>Press Play</h3></li>
-        <li><h3>Add the server</h3><p>Choose <b>Multiplayer</b>, then <b>Add Server</b>, and paste this address:</p><div class="copy big" data-copy="rellow.mc.enmansbyra.se"></div></li>
-        <li><h3>Say yes to the resource pack</h3><p>It makes decorated swords, axes and maces look right.</p></li>
+        <li><h3>Välj rätt version</h3><p>Välj version <b>26.4.1</b> i Minecraft Launcher. Ser du den inte? Gå till <b>Installations</b> (Installationer), sedan <b>New installation</b> (Ny installation), och välj den där.</p></li>
+        <li><h3>Tryck på Play</h3></li>
+        <li><h3>Lägg till servern</h3><p>Välj <b>Multiplayer</b> (Flera spelare) och sedan <b>Add Server</b> (Lägg till server). Klistra in den här adressen:</p><div class="copy big" data-copy="rellow.mc.enmansbyra.se"></div></li>
+        <li><h3>Säg ja till resurspaketet</h3><p>Det gör att dekorerade svärd, yxor och klubbor ser rätt ut.</p></li>
       </ol>
-      <h3 class="sub">Commands</h3>
-      <p>Press <kbd>T</kbd> in the game, paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> and press <kbd>Enter</kbd>.</p>
+      <h3 class="sub">Kommandon</h3>
+      <p>Tryck <kbd>T</kbd> i spelet, klistra in med <kbd>Ctrl</kbd> + <kbd>V</kbd> och tryck <kbd>Enter</kbd>.</p>
       <dl class="cmds">
-        <div><dt>Build with everything for free</dt><dd class="copy" data-copy="/gm creative"></dd></div>
-        <div><dt>Go back to survival</dt><dd class="copy" data-copy="/gm survival"></dd></div>
-        <div><dt>Died? Find your stuff</dt><dd class="copy" data-copy="/gdx list"></dd></div>
+        <div><dt>Bygg med allt gratis (creative)</dt><dd class="copy" data-copy="/gm creative"></dd></div>
+        <div><dt>Gå tillbaka till survival</dt><dd class="copy" data-copy="/gm survival"></dd></div>
+        <div><dt>Dog du? Hitta dina saker</dt><dd class="copy" data-copy="/gdx list"></dd></div>
       </dl>
-      <p class="tip"><b>Hurry back:</b> your grave keeps your things for one hour. After that they fall on the ground.</p>
+      <p class="tip"><b>Skynda dig tillbaka:</b> din grav sparar sakerna i en timme. Sedan ramlar de ut på marken.</p>
     </div>
   </section>
 
   <section aria-labelledby="help">
-    <h2 id="help">It doesn’t work!</h2>
-    <details><summary>“You are not whitelisted on this server”</summary><p>The admin hasn’t added you yet, or your name was spelled wrong. Send the message at the top of this page.</p></details>
-    <details><summary>“Outdated client”, “Outdated server” or “Incompatible”</summary><p>You started the wrong version. Create needs the <b>Foxtrot Create 26.3</b> profile in the Modrinth App. Rellow needs normal Minecraft <b>26.4.1</b>.</p></details>
-    <details><summary>“Unknown host” or “Can’t connect”</summary><p>Copy the address again so there are no spelling mistakes or spaces. If it still doesn’t work, the server may be off. Ask the admin.</p></details>
-    <details><summary>The game is slow or crashes</summary><p>Close your browser and other games. Check that memory is set to about 4096 MB. In the game’s Video Settings, lower the render distance to 8.</p></details>
-    <details><summary>Something else</summary><p>Take a screenshot of the error and send it to the admin. That helps a lot!</p></details>
+    <h2 id="help">Det funkar inte!</h2>
+    <details><summary>”You are not whitelisted on this server”</summary><p>Du är inte tillagd än, eller så blev ditt namn felstavat. Skicka ditt exakta Minecraft-namn till admin.</p></details>
+    <details><summary>”Outdated client”, ”Outdated server” eller ”Incompatible”</summary><p>Du startade fel version. Till Create behöver du <b>fabric-loader-26.3</b> i den vanliga launchern, eller <b>Foxtrot Create 26.3</b> i Modrinth-appen. Till Rellow behöver du vanliga Minecraft <b>26.4.1</b>.</p></details>
+    <details><summary>”Unknown host” eller ”Can’t connect”</summary><p>Kopiera adressen igen så att det inte blir stavfel eller mellanslag. Går det ändå inte kan servern vara avstängd. Fråga admin.</p></details>
+    <details><summary>Spelet laggar eller kraschar</summary><p>Stäng webbläsaren och andra spel. Sänk Render Distance till 8 under Video Settings i spelet.</p></details>
+    <details><summary>Något annat</summary><p>Ta en skärmbild på felet och skicka den till admin. Det hjälper massor!</p></details>
   </section>
 </main>
-<footer class="wrap"><p>Made by <a href="https://pages.bernting.se/">William Bernting</a>. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>
+<footer class="wrap"><p>Gjord av <a href="https://pages.bernting.se/">William Bernting</a>. Inte en officiell Minecraft-produkt. Inte godkänd av eller kopplad till Mojang eller Microsoft.</p></footer>
 <p id="toast" role="status"></p>
 </body>
 </html>

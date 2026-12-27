@@ -1,0 +1,56 @@
+[
+ {
+  "file": "create-fly-26.3-6.0.9-3.jar",
+  "size": 21573964,
+  "sha512": "ae22bf2d68ba42a50642b051fd7f6bc4bc39757290a731b66cdb54dab6939ba91b4f722834e2e6b10f8288bf0ae536ab588471b7bf5f638fb175ea520a6bbc39",
+  "url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/uVANN3XY/create-fly-26.3-6.0.9-3.jar"
+ },
+ {
+  "file": "cc-tweaked-26.3-fabric-1.122.0.jar",
+  "size": 3121475,
+  "sha512": "62be73a828c5f9fc6d155a7add22137ed67c66c7b585f70ae2cb29eea493356bd70fb6c397ee0d1db1071b058290b8e8edb2c07a544d47d75797fdd785fea531",
+  "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/6Vr5Iwam/cc-tweaked-26.3-fabric-1.122.0.jar"
+ },
+ {
+  "file": "fabric-api-0.170.0+26.3.jar",
+  "size": 1838256,
+  "sha512": "a6788f663f7ab3744611952a1515d61373beb09d8db2f2646003c0260773da8300f6081eb8b67d485a2a7472b42093b85fb8fade63c4cd0284e24c755c49e854",
+  "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar"
+ },
+ {
+  "file": "jei-26.3-fabric-31.25.0.136.jar",
+  "size": 7158502,
+  "sha512": "b0efb9f2d484c8f125c228428e1bcbc59de27d337494c193eb2efadfdeba545a2a9045abe56c78fe5aab20ad2b586a438b96cca521d5fc6bae4481922316aba2",
+  "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/E9rh5OqA/jei-26.3-fabric-31.25.0.136.jar"
+ },
+ {
+  "file": "mezz_config-26.3-fabric-0.7.6.jar",
+  "size": 390536,
+  "sha512": "24031025961572a03548f41ad7a0e1b48bb170d9f1b4a90e83876ebee2f5d737c5b7c8f31a5057e3904132d19203ab3c8358455f8e10514088cd816ca9be8e2e",
+  "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/MzGKWwYI/mezz_config-26.3-fabric-0.7.6.jar"
+ },
+ {
+  "file": "Jade-mc26.3-Fabric-26.3.5.jar",
+  "size": 1092685,
+  "sha512": "2e7331e62eb6658268ae92dc42de8b469f50dd6c6a9d2546a6f649bae97c2cdfd8d4c1560948cf46269175d2c79c6c47a36a02685e39d476768d18fbb2a28703",
+  "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/71CTWqdE/Jade-mc26.3-Fabric-26.3.5.jar"
+ },
+ {
+  "file": "ferritecore-9.0.0-fabric.jar",
+  "size": 72677,
+  "sha512": "d81fa97e11784c19d42f89c2f433831d007603dd7193cee45fa177e4a6a9c52b384b198586e04a0f7f63cd996fed713322578bde9a8db57e1188854ae5cbe584",
+  "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar"
+ },
+ {
+  "file": "sodium-fabric-0.9.4+mc26.3.jar",
+  "size": 1918734,
+  "sha512": "d606baea4b347afd1b210e0d27a465946e0ca0a78af61dd25b620c54637e68bdb5bd2075ad9d58b14f859e7ed837babffd746ee3b51fe4e02c00aa09650d0c3b",
+  "url": "https://cdn.modrinth.com/data/AANobbMI/versions/WpLMZKBh/sodium-fabric-0.9.4%2Bmc26.3.jar"
+ },
+ {
+  "file": "xaerominimap-fabric-26.3-26.6.3.jar",
+  "size": 2233178,
+  "sha512": "e1d2c59576032afb0dbff284d5af99d2641964430f8540e7f49dfb393cad18769546e38d6a7d5e3387cd54e81a6a4b405a0837affceb06cb9e883481f6899710",
+  "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/nlWMQvIZ/xaerominimap-fabric-26.3-26.6.3.jar"
+ }
+]

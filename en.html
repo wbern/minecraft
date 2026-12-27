@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join our Minecraft servers</title>
+<meta name="description" content="How to join our two Minecraft servers, step by step, with commands you can copy.">
+<meta property="og:title" content="Join our Minecraft servers">
+<meta property="og:description" content="How to join our two private Minecraft servers, step by step, with commands you can copy.">
+<meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
+<meta property="og:url" content="https://pages.bernting.se/minecraft/en.html">
+<meta name="theme-color" content="#79b8e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23855a36' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2357a03c' d='M0 0h8v3H7v1H6V3H4v2H3V3H1v1H0z'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="sv" href="https://pages.bernting.se/minecraft/">
+<link rel="alternate" hreflang="en" href="https://pages.bernting.se/minecraft/en.html">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <svg class="scene" viewBox="0 0 160 40" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+    <path fill="#57a03c" d="M0 32h160v3H0z"/><path fill="#855a36" d="M0 35h160v5H0z"/>
+    <g fill="#6b4527"><path d="M6 37h3v1H6zM30 36h3v1h-3zM71 38h3v1h-3zM98 36h3v1h-3zM131 38h3v1h-3zM150 36h3v1h-3z"/></g>
+    <g><path fill="#6b4527" d="M140 22h3v10h-3z"/><path fill="#3f7d2b" d="M134 14h15v8h-15zM137 11h9v3h-9z"/></g>
+    <path fill="#6d7079" d="M0 31h160v1H0z"/>
+    <g class="train">
+      <path fill="#b5473a" d="M40 19h14v9H40z"/><path fill="#8d332a" d="M38 17h18v2H38z"/><path fill="#bfe3f7" d="M43 21h4v4h-4zM49 21h3v4h-3z"/>
+      <path fill="#d9a441" d="M54 22h15v6H54z"/><path fill="#4b4f59" d="M63 17h4v5h-4zM62 16h6v1h-6zM38 28h32v1H38z"/>
+      <path fill="#855a36" d="M20 22h15v6H20z"/><path fill="#6b4527" d="M18 28h18v1H18zM35 27h4v1h-4z"/><path fill="#5ad1c8" d="M22 19h4v3h-4zM28 20h4v2h-4z"/>
+      <path fill="#2b2d33" d="M21 28h4v3h-4zM30 28h4v3h-4zM41 28h4v3h-4zM49 28h4v3h-4zM60 28h4v3h-4z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <a id="lang" href="./" lang="sv" hreflang="sv">Svenska</a>
+    <h1>Join our Minecraft servers</h1>
+    <p>Two worlds. Follow the steps and you’re in.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="pick">
+    <h2 id="pick">Which world do you want?</h2>
+    <div class="picker" role="tablist" aria-label="Worlds">
+      <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Trains, machines and robots. Needs mods.</span></button>
+      <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Normal survival with extra dungeons. No mods.</span></button>
+    </div>
+
+    <div id="create" role="tabpanel" aria-labelledby="tab-create">
+      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. It doesn’t work on a phone, tablet, Xbox, PlayStation or Switch.</p>
+      <div class="methods" role="tablist" aria-label="How to install">
+        <button type="button" role="tab" id="tab-plain" aria-controls="plain" aria-selected="true">Normal launcher</button>
+        <button type="button" role="tab" id="tab-app" aria-controls="app" aria-selected="false" tabindex="-1">Modrinth App</button>
+      </div>
+      <ol class="steps" id="plain" role="tabpanel" aria-labelledby="tab-plain">
+        <li><h3>Install Fabric</h3><p>Close Minecraft first. Download the installer for Windows, open it, choose Minecraft version <b>26.3</b> and press <b>Install</b>.</p><a class="btn alt" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Go to fabricmc.net</a></li>
+        <li><h3>Get all the mods</h3><p>You get one zip file with all 9 mods, straight from Modrinth (39 MB).</p><button type="button" id="get-mods">Download the mods</button>
+          <details id="one-by-one"><summary>Get them one by one instead</summary><ul id="mod-links"></ul></details></li>
+        <li><h3>Open your Minecraft folder</h3><p>Press <kbd>Windows</kbd> + <kbd>R</kbd>, paste this and press <kbd>Enter</kbd>:</p><div class="copy" data-copy="%appdata%\.minecraft"></div></li>
+        <li><h3>Put the mods in the mods folder</h3><p>Open the folder called <b>mods</b>. If there isn’t one, make it. Open the zip file, select everything and drag it into <b>mods</b>.</p><p class="tip"><b>Old mods in there?</b> Move them to another folder first, or the game may crash.</p></li>
+        <li><h3>Press Play</h3><p>Open the Minecraft Launcher, choose <b>fabric-loader-26.3</b> next to the Play button and press Play.</p></li>
+        <li><h3>Add the server</h3><p>Choose <b>Multiplayer</b>, then <b>Add Server</b>, and paste this address:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
+      </ol>
+      <ol class="steps" id="app" role="tabpanel" aria-labelledby="tab-app" hidden>
+        <li><h3>Install the Modrinth App</h3><p>It installs the mods for you. Ask a grown-up if your computer needs a password.</p><a class="btn alt" href="https://modrinth.com/app" target="_blank" rel="noopener">Go to modrinth.com/app</a></li>
+        <li><h3>Sign in</h3><p>Open the app and sign in with the Microsoft account you use for Minecraft.</p></li>
+        <li><h3>Get the mod pack</h3><p>Download it and double-click it. Didn’t work? Press <kbd>+</kbd> in the app and choose to import from a file. Don’t unzip it.</p><a class="btn" href="Foxtrot-Create-26.3.mrpack" download>Download mod pack</a></li>
+        <li><h3>Press Play</h3><p>Open <b>Foxtrot Create 26.3</b> and press Play. The first time can take a few minutes.</p></li>
+        <li><h3>Add the server</h3><p>Choose <b>Multiplayer</b>, then <b>Add Server</b>, and paste this address:</p><div class="copy big" data-copy="create.mc.enmansbyra.se"></div></li>
+      </ol>
+
+      <h3 class="sub">Commands</h3>
+      <p>Press <kbd>T</kbd> in the game, paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> and press <kbd>Enter</kbd>.</p>
+      <dl class="cmds">
+        <div><dt>Build with everything for free</dt><dd class="copy" data-copy="/trigger creative"></dd></div>
+        <div><dt>Go back to survival</dt><dd class="copy" data-copy="/trigger survival"></dd></div>
+      </dl>
+      <p class="tip"><b>Best trick:</b> press <kbd>E</kbd>, point at a Create item and hold <kbd>W</kbd>. You get a 3D movie that shows how it works.</p>
+
+      <h3 class="sub">Missions</h3>
+      <p>Start in creative. Tick them off as you go. <span id="score" aria-live="polite"></span></p>
+      <ul class="missions">
+        <li><label><input type="checkbox" value="spin"><span><b>Make it spin.</b> Connect a Creative Motor, some Shafts and Cogwheels. Put a Mechanical Drill at the end.</span></label></li>
+        <li><label><input type="checkbox" value="windmill"><span><b>Build a windmill.</b> Use a Windmill Bearing, at least 8 Sails and Super Glue. Right-click the bearing to start it.</span></label></li>
+        <li><label><input type="checkbox" value="factory"><span><b>Build a factory.</b> Put a Mechanical Press above a Depot and squash an iron ingot. Then add a belt.</span></label></li>
+        <li><label><input type="checkbox" value="train"><span><b>Drive your own train.</b> Lay Train Track, add a Track Station and build the train in assembly mode. Don’t forget Train Controls.</span></label></li>
+        <li><label><input type="checkbox" value="robot"><span><b>Program a robot.</b> Place an Advanced Mining Turtle, put coal in it and right-click it. Then use the commands below.</span></label></li>
+      </ul>
+      <h3 class="sub">Robot commands</h3>
+      <p>Type or paste these inside the turtle, not in the chat.</p>
+      <dl class="cmds">
+        <div><dt>Make it dance</dt><dd class="copy" data-copy="dance"></dd></div>
+        <div><dt>Eat the coal to get energy</dt><dd class="copy" data-copy="refuel all"></dd></div>
+        <div><dt>Start writing code</dt><dd class="copy" data-copy="lua"></dd></div>
+        <div><dt>Then: dig a tunnel, 10 blocks long</dt><dd class="copy" data-copy="for i = 1, 10 do turtle.dig() turtle.forward() end"></dd></div>
+        <div><dt>Stop writing code</dt><dd class="copy" data-copy="exit()"></dd></div>
+      </dl>
+    </div>
+
+    <div id="rellow" role="tabpanel" aria-labelledby="tab-rellow" hidden>
+      <p class="need">You need a computer and <strong>Minecraft: Java Edition</strong>. It doesn’t work on a phone, tablet, Xbox, PlayStation or Switch.</p>
+      <ol class="steps">
+        <li><h3>Pick the right version</h3><p>In the Minecraft Launcher, choose version <b>26.4.1</b>. Can’t see it? Go to <b>Installations</b>, then <b>New installation</b>, and pick it there.</p></li>
+        <li><h3>Press Play</h3></li>
+        <li><h3>Add the server</h3><p>Choose <b>Multiplayer</b>, then <b>Add Server</b>, and paste this address:</p><div class="copy big" data-copy="rellow.mc.enmansbyra.se"></div></li>
+        <li><h3>Say yes to the resource pack</h3><p>It makes decorated swords, axes and maces look right.</p></li>
+      </ol>
+      <h3 class="sub">Commands</h3>
+      <p>Press <kbd>T</kbd> in the game, paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> and press <kbd>Enter</kbd>.</p>
+      <dl class="cmds">
+        <div><dt>Build with everything for free</dt><dd class="copy" data-copy="/gm creative"></dd></div>
+        <div><dt>Go back to survival</dt><dd class="copy" data-copy="/gm survival"></dd></div>
+        <div><dt>Died? Find your stuff</dt><dd class="copy" data-copy="/gdx list"></dd></div>
+      </dl>
+      <p class="tip"><b>Hurry back:</b> your grave keeps your things for one hour. After that they fall on the ground.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="help">
+    <h2 id="help">It doesn’t work!</h2>
+    <details><summary>“You are not whitelisted on this server”</summary><p>The admin hasn’t added you yet, or your name was spelled wrong. Send the admin your exact Minecraft name.</p></details>
+    <details><summary>“Outdated client”, “Outdated server” or “Incompatible”</summary><p>You started the wrong version. Create needs <b>fabric-loader-26.3</b> in the normal launcher, or <b>Foxtrot Create 26.3</b> in the Modrinth App. Rellow needs normal Minecraft <b>26.4.1</b>.</p></details>
+    <details><summary>“Unknown host” or “Can’t connect”</summary><p>Copy the address again so there are no spelling mistakes or spaces. If it still doesn’t work, the server may be off. Ask the admin.</p></details>
+    <details><summary>The game is slow or crashes</summary><p>Close your browser and other games. In the game’s Video Settings, lower the render distance to 8.</p></details>
+    <details><summary>Something else</summary><p>Take a screenshot of the error and send it to the admin. That helps a lot!</p></details>
+  </section>
+</main>
+<footer class="wrap"><p>Made by <a href="https://pages.bernting.se/">William Bernting</a>. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>
+<p id="toast" role="status"></p>
+</body>
+</html>
