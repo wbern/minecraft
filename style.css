@@ -10,6 +10,7 @@ h1, h2, h3, button, .btn, .steps li::before, .picker b { font-family: Jersey, Ve
 /* Sky */
 header { position: relative; height: clamp(27rem, 66vh, 38rem); overflow: hidden; background: #8fcdf4; transition: background 1s; }
 [data-world=rellow] header { background: #232a52; }
+[data-world=survival] header { background: #a8dcf0; }
 [data-world=elli] header { background: #ffc7a6; }
 #world { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; cursor: grab; touch-action: pan-y; }
 #world:active { cursor: grabbing; }
@@ -20,7 +21,7 @@ header .wrap { position: relative; padding-top: 1.75rem; pointer-events: none; t
 [data-world=rellow] header .wrap { color: #fff; }
 h1 { font-size: clamp(3rem, 7.4vw, 6.25rem); line-height: .82; }
 h1 span { display: block; }
-[data-world=rellow] .train-hint { display: none; }
+[data-world=rellow] .train-hint, [data-world=survival] .train-hint { display: none; }
 #lang { pointer-events: auto; float: right; color: inherit; padding: .5rem 0 .5rem 1rem; }
 #hint { margin-top: 1rem; max-width: 19em; font-size: 1rem; }
 
@@ -29,6 +30,7 @@ main { position: relative; padding-block: 4.5rem 1px; background: url(noise.png)
 main::before { content: ""; position: absolute; inset: 0 0 auto; height: 64px; background: url(grass.png) 0 0 / 128px 64px; image-rendering: pixelated; }
 main > section { width: min(100% - 1.5rem, 47rem); margin: 0 auto 3rem; }
 main > section > h2 { color: #fff; text-shadow: 3px 3px 0 #000; font-size: 3rem; line-height: 1; margin-bottom: 1rem; }
+.invite { color: #fff; text-shadow: 2px 2px 0 #000; margin: -.35rem 0 1rem; font-size: 1rem; }
 [role=tabpanel]:not(.steps), .help { background: var(--panel); border: 4px solid #000; box-shadow: inset 4px 4px 0 var(--light), inset -4px -4px 0 var(--shade); padding: clamp(1.25rem, 4vw, 2rem); }
 h3 { font-size: 1.75rem; line-height: 1.1; margin-bottom: .2rem; }
 .sub { font-size: 2.25rem; margin: 2.75rem 0 .5rem; }
@@ -43,7 +45,7 @@ button:active, .btn:active { box-shadow: inset 3px 3px 0 #1b4d10, inset -3px -3p
 button:disabled { cursor: progress; background: #55565a; box-shadow: none; }
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 0; box-shadow: 0 0 0 7px #000; }
 
-.picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: .75rem; }
+.picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-bottom: .75rem; }
 .picker button { text-align: left; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
 .picker b { font-size: 2.5rem; line-height: .9; }
 .picker span { font: 1rem/1.4 Verdana, sans-serif; text-shadow: none; }

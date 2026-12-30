@@ -344,11 +344,62 @@ function elliIsland() {
   return root;
 }
 
+function survivalIsland() {
+  const root = new T.Group();
+  const b = new Blocks();
+  ground(b, 'grass', 10, 7);
+
+  // Small oak cabin
+  b.fill('brick', -3, 1, -3, 3, 1, 1);
+  b.fill('oak', -3, 2, -3, 3, 3, 1);
+  for (const x of [-3, 3]) for (const z of [-3, 1]) b.fill('log', x, 1, z, x, 3, z);
+  for (let i = 0; i < 4; i++) b.fill('spruce', -4, 4 + i, -4 + i, 4, 4 + i, 2 - i);
+  b.fill('brick', 2, 4, -2, 2, 8, -2);
+  b.fill('dark', 0, 1, 1, 0, 2, 1);
+  // Small wheat/garden patch
+  b.fill('water', -6, 0, 1, -6, 0, 3);
+  for (const x of [-7, -5]) for (const z of [1, 2, 3]) b.set('dirt', x, 0, z);
+  // Oak trees
+  for (const [x, z, h] of [[6, -2, 4], [-7, -3, 3]]) {
+    b.fill('log', x, 1, z, x, h, z);
+    b.fill('leaf', x - 1, h + 1, z - 1, x + 1, h + 2, z + 1);
+    for (const [dx, dz] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) b.set('leaf', x + dx, h + 1, z + dz);
+    b.set('leaf', x, h + 3, z);
+  }
+  b.addTo(root);
+
+  // Windows & porch lantern
+  for (const x of [-1.8, 1.8]) box(root, M.lamp, 0.7, 0.7, 0.06, x, 2.5, 1.52);
+  box(root, M.lamp, 0.06, 0.7, 0.8, 3.52, 2.5, -1);
+  const lantern = box(root, M.lamp, 0.3, 0.4, 0.3, 0.9, 2.6, 1.75);
+  // Garden crops
+  for (const x of [-7, -5]) for (const z of [1, 2, 3]) box(root, M.brass, 0.75, 0.45, 0.75, x, 0.72, z);
+  // Subtle floating campfire outside
+  for (const r of [0, Math.PI / 2]) { const l = box(root, M.dark, 1.2, 0.24, 0.28, 4.5, 0.62, 3); l.rotation.y = r + 0.35; }
+  const flames = [0, 1].map((i) => box(root, i ? M.fire : M.lamp, 0.28, 0.6, 0.28, 4.5 + (i - 0.5) * 0.16, 1.0, 3));
+  const light = new T.PointLight('#ffd27d', 22, 10);
+  light.position.set(4.5, 1.8, 3);
+  root.add(light);
+
+  let time = 0;
+  root.userData = {
+    toot() {},
+    step(dt) {
+      time += dt;
+      lantern.position.y = 2.6 + Math.sin(time * 2.2) * 0.04;
+      flames.forEach((f, i) => { f.scale.y = 0.65 + Math.abs(Math.sin(time * 5 + i * 1.9)) * 0.5; f.position.y = 0.72 + f.scale.y / 2; });
+      light.intensity = 20 + Math.sin(time * 7) * 4;
+    },
+  };
+  return root;
+}
+
 const DAY = { sky: new T.Color('#8fcdf4'), sun: new T.Color('#fff1d6'), power: 3, fill: 2 };
 const DUSK = { sky: new T.Color('#232a52'), sun: new T.Color('#ff9e7a'), power: 1.1, fill: 0.95 };
+const SURVIVAL_LIGHT = { sky: new T.Color('#a8dcf0'), sun: new T.Color('#fff5dc'), power: 2.9, fill: 2.0 };
 const MORNING = { sky: new T.Color('#ffc7a6'), sun: new T.Color('#ffe2b8'), power: 2.7, fill: 1.9 };
-const ORDER = ['create', 'rellow', 'elli'];
-const LIGHT = [DAY, DUSK, MORNING];
+const ORDER = ['create', 'rellow', 'survival', 'elli'];
+const LIGHT = [DAY, DUSK, SURVIVAL_LIGHT, MORNING];
 const GAP = 80;
 const WIDE = 1000;
 
@@ -359,7 +410,7 @@ export function start(canvas, world) {
   const scene = new T.Scene();
   scene.background = DAY.sky.clone();
   const camera = new T.PerspectiveCamera(30, 1, 1, 200);
-  const islands = [createIsland(), rellowIsland(), elliIsland()];
+  const islands = [createIsland(), rellowIsland(), survivalIsland(), elliIsland()];
   islands.forEach((island, i) => { island.position.x = i * GAP; scene.add(island); });
 
   const sky = new T.HemisphereLight('#dff1ff', '#7d6a55', DAY.fill);

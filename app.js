@@ -67,7 +67,9 @@ for (const tab of $$('[role=tab]')) {
   });
   tab.addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    const next = tab.nextElementSibling ?? tab.previousElementSibling;
+    const next = e.key === 'ArrowRight'
+      ? (tab.nextElementSibling ?? tab.parentElement.firstElementChild)
+      : (tab.previousElementSibling ?? tab.parentElement.lastElementChild);
     next.focus();
     next.click();
   });

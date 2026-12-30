@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spela på våra Minecraft-servrar</title>
-<meta name="description" content="Så kommer du in på våra tre Minecraft-servrar, steg för steg, med kommandon att kopiera.">
+<meta name="description" content="Så kommer du in på våra fyra privata Minecraft-servrar (endast inbjudna), steg för steg, med modpaket och kommandon att kopiera.">
 <meta property="og:title" content="Spela på våra Minecraft-servrar">
-<meta property="og:description" content="Så kommer du in på våra tre privata Minecraft-servrar, steg för steg, med kommandon att kopiera.">
+<meta property="og:description" content="Så kommer du in på våra fyra privata Minecraft-servrar (endast inbjudna), steg för steg, med modpaket och kommandon att kopiera.">
 <meta property="og:image" content="https://pages.bernting.se/minecraft/preview.jpg">
 <meta property="og:url" content="https://pages.bernting.se/minecraft/">
 <meta name="theme-color" content="#8fcdf4">
@@ -42,9 +42,11 @@
 <main>
   <section aria-labelledby="pick">
     <h2 id="pick">Vilken värld vill du till?</h2>
+    <p class="invite">Alla servrar är privata och kräver inbjudan (vitlista). Be admin lägga till ditt Minecraft-namn innan du ansluter.</p>
     <div class="picker" role="tablist" aria-label="Världar">
       <button type="button" role="tab" id="tab-create" aria-controls="create" aria-selected="true"><b>Create</b><span>Tåg och maskiner. Du behöver moddar.</span></button>
       <button type="button" role="tab" id="tab-rellow" aria-controls="rellow" aria-selected="false" tabindex="-1"><b>Rellow</b><span>Vanlig survival med fler grottor och ruiner.</span></button>
+      <button type="button" role="tab" id="tab-survival" aria-controls="survival" aria-selected="false" tabindex="-1"><b>Survival</b><span>Ren survival utan creative. Valfritt modpaket med Freecam.</span></button>
       <button type="button" role="tab" id="tab-elli" aria-controls="elli" aria-selected="false" tabindex="-1"><b>Elli</b><span>Hus, husdjur och tåg. För iPad och mobil.</span></button>
     </div>
 
@@ -115,6 +117,37 @@
         <div><dt>Dog du? Hitta dina saker</dt><dd class="copy" data-copy="/gdx list"></dd></div>
       </dl>
       <p class="note">Graven sparar sakerna i en timme. Sedan ramlar de ut på marken.</p>
+      <h3 class="sub">Valfritt modpaket (minikarta)</h3>
+      <p>Vill du ha Xaero’s Minimap i Modrinth-appen? Ladda ner paketet nedan och dubbelklicka (packa inte upp det).</p>
+      <p><a class="btn alt" href="Foxtrot-26.4.1.mrpack" download>Ladda ner modpaketet</a></p>
+    </div>
+
+    <div id="survival" role="tabpanel" aria-labelledby="tab-survival" hidden>
+      <p class="need">Du behöver en dator och <strong>Minecraft: Java Edition</strong>. Har du iPad eller mobil? Välj Elli. Det här är ren survival utan creative. Servern somnar när ingen spelar och vaknar på cirka 20 sekunder när du ansluter.</p>
+      <div class="methods" role="tablist" aria-label="Hur du installerar">
+        <button type="button" role="tab" id="tab-survival-app" aria-controls="survival-app" aria-selected="true">Modrinth-appen (med Freecam)</button>
+        <button type="button" role="tab" id="tab-survival-plain" aria-controls="survival-plain" aria-selected="false" tabindex="-1">Vanliga launchern</button>
+      </div>
+      <ol class="steps" id="survival-app" role="tabpanel" aria-labelledby="tab-survival-app">
+        <li><h3>Installera Modrinth-appen</h3><p>Den installerar Xaero’s Minimap och Freecam åt dig. Fråga en vuxen om datorn vill ha ett lösenord.</p><a class="btn alt" href="https://modrinth.com/app" target="_blank" rel="noopener">Gå till modrinth.com/app</a></li>
+        <li><h3>Logga in</h3><p>Öppna appen och logga in med det Microsoft-konto du har till Minecraft.</p></li>
+        <li><h3>Hämta modpaketet</h3><p>Ladda ner filen och dubbelklicka på den. Gick det inte? Tryck på <kbd>+</kbd> i appen och välj att importera från en fil. Packa inte upp filen.</p><a class="btn" href="Foxtrot-Survival-26.4.1.mrpack" download>Ladda ner modpaketet</a></li>
+        <li><h3>Tryck på Play</h3><p>Öppna <b>Foxtrot Survival 26.4.1</b> och tryck på Play. Första gången kan det ta några minuter.</p></li>
+        <li><h3>Lägg till servern</h3><p>Välj <b>Multiplayer</b> (Flera spelare) och sedan <b>Add Server</b> (Lägg till server). Klistra in den här adressen:</p><div class="copy big" data-copy="survival.mc.enmansbyra.se"></div></li>
+        <li><h3>Säg ja till resurspaketet</h3><p>Det gör att dekorerade svärd, yxor och klubbor ser rätt ut.</p></li>
+      </ol>
+      <ol class="steps" id="survival-plain" role="tabpanel" aria-labelledby="tab-survival-plain" hidden>
+        <li><h3>Välj rätt version</h3><p>Välj version <b>26.4.1</b> i Minecraft Launcher. Fungerar utan moddar, men då har du inte Freecam eller minikarta.</p></li>
+        <li><h3>Tryck på Play</h3></li>
+        <li><h3>Lägg till servern</h3><p>Välj <b>Multiplayer</b> (Flera spelare) och sedan <b>Add Server</b> (Lägg till server). Klistra in den här adressen:</p><div class="copy big" data-copy="survival.mc.enmansbyra.se"></div></li>
+        <li><h3>Säg ja till resurspaketet</h3><p>Det gör att dekorerade svärd, yxor och klubbor ser rätt ut.</p></li>
+      </ol>
+      <h3 class="sub">Kommandon</h3>
+      <p>Tryck <kbd>T</kbd> i spelet, klistra in med <kbd>Ctrl</kbd> + <kbd>V</kbd> och tryck <kbd>Enter</kbd>.</p>
+      <dl class="cmds">
+        <div><dt>Dog du? Hitta dina saker</dt><dd class="copy" data-copy="/gdx list"></dd></div>
+      </dl>
+      <p class="note">Graven sparar sakerna i en timme. Sedan ramlar de ut på marken. Ren survival: creative och teleportering är avstängda.</p>
     </div>
 
     <div id="elli" role="tabpanel" aria-labelledby="tab-elli" hidden>
@@ -138,8 +171,9 @@
   <section aria-labelledby="help">
     <h2 id="help">Det funkar inte!</h2>
     <div class="help">
+    <details><summary>”Sleeping — join to wake” eller ”Server is waking up”</summary><p>Java-servrarna (Create, Rellow och Survival) somnar när ingen spelar för att spara resurser. När du ansluter vaknar servern automatiskt på cirka 20 sekunder. Om du kopplas bort med meddelandet att den vaknar, vänta 15 sekunder och försök igen.</p></details>
     <details><summary>”You are not whitelisted on this server”</summary><p>Du är inte tillagd än, eller så blev ditt namn felstavat. Skicka ditt exakta Minecraft-namn till admin. På iPad är det ditt Xbox-namn (gamertag).</p></details>
-    <details><summary>”Outdated client”, ”Outdated server” eller ”Incompatible”</summary><p>Du startade fel version. Till Create behöver du <b>fabric-loader-26.3</b> i den vanliga launchern, eller <b>Foxtrot Create 26.3</b> i Modrinth-appen. Till Rellow behöver du vanliga Minecraft <b>26.4.1</b>. Till Elli behöver du den senaste versionen från appbutiken.</p></details>
+    <details><summary>”Outdated client”, ”Outdated server” eller ”Incompatible”</summary><p>Du startade fel version. Till Create behöver du <b>fabric-loader-26.3</b> i den vanliga launchern, eller <b>Foxtrot Create 26.3</b> i Modrinth-appen. Till Rellow behöver du vanliga Minecraft <b>26.4.1</b> (eller <b>Foxtrot Adventures 26.4.1</b>). Till Survival behöver du vanliga Minecraft <b>26.4.1</b> (eller <b>Foxtrot Survival 26.4.1</b>). Till Elli behöver du den senaste versionen från appbutiken.</p></details>
     <details><summary>”Unknown host” eller ”Can’t connect”</summary><p>Kopiera adressen igen så att det inte blir stavfel eller mellanslag. Går det ändå inte kan servern vara avstängd. Fråga admin.</p></details>
     <details><summary>Spelet laggar eller kraschar</summary><p>Stäng webbläsaren och andra spel. Sänk Render Distance till 8 under Video Settings i spelet.</p></details>
     <details><summary>Något annat</summary><p>Ta en skärmbild på felet och skicka den till admin.</p></details>
